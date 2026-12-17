@@ -277,6 +277,22 @@ dialog::backdrop{background:rgba(7,15,38,.6)}
 .qs textarea:focus,.qf input:focus{outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent);border-color:var(--acc)}
 .qf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .qf label{font-weight:600;font-size:15px;display:grid;gap:6px}
+.qfl{display:grid;gap:6px;align-content:start}
+.qf .full{grid-column:1/-1}
+.qf small{font-weight:500;color:var(--soft)}
+.qf select,.qf textarea{width:100%;font:16px/1.5 "Red Hat Text",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px}
+.qf select:focus,.qf textarea:focus{outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent);border-color:var(--acc)}
+.qem{position:relative}
+#qsug{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--card);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 14px 30px rgba(11,31,75,.16);max-height:280px;overflow:auto}
+#qsug li{padding:11px 12px;border-radius:8px;cursor:pointer;font-size:16px;overflow-wrap:anywhere}
+#qsug li b{color:var(--acc)}
+#qsug li[aria-selected=true],#qsug li:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.qemhint{font-size:14px;color:var(--soft);min-height:0}
+.qemhint:empty{display:none}
+.qemhint.bad{color:light-dark(#b42318,#ff9b8f);font-weight:600}
+.qemhint.good{color:light-dark(#157f3b,#6ee7a0);font-weight:600}
+.qemhint button{font:600 14px "Red Hat Text",sans-serif;margin:6px 8px 0 0;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--acc);background:none;color:var(--acc);cursor:pointer}
+.qemhint button.pri{background:var(--acc);color:#fff}
 .qnav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
 .qnav #qnext{margin-left:auto}
 .qerr{color:light-dark(#b42318,#ff9b8f);font-weight:600;margin:14px 0 0;min-height:0}
@@ -515,7 +531,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
    <div class="opts" id="qbf" aria-label="Fixed project budget" hidden><label><input type="radio" name="budf" value="Under $250"><span>Under $250</span></label><label><input type="radio" name="budf" value="$250 to $500"><span>$250 to $500</span></label><label><input type="radio" name="budf" value="$500 to $1,000"><span>$500 to $1,000</span></label><label><input type="radio" name="budf" value="$1,000 to $2,500"><span>$1,000 to $2,500</span></label><label><input type="radio" name="budf" value="Over $2,500"><span>Over $2,500</span></label><label><input type="radio" name="budf" value="Not sure yet"><span>Not sure yet</span></label></div>
    <div class="opts" id="qbh" aria-label="Hourly budget" hidden><label><input type="radio" name="budh" value="$5 to $10"><span>$5 to $10</span></label><label><input type="radio" name="budh" value="$10 to $15"><span>$10 to $15</span></label><label><input type="radio" name="budh" value="$15 to $25"><span>$15 to $25</span></label><label><input type="radio" name="budh" value="$25 to $40"><span>$25 to $40</span></label><label><input type="radio" name="budh" value="Over $40"><span>Over $40</span></label><label><input type="radio" name="budh" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
   <fieldset class="qs" data-q="6" hidden><legend>Where should I send my reply?</legend>
-   <div class="qf"><label>Your name<input id="qname" name="name" autocomplete="name" maxlength="120" required></label><label>Email<input id="qemail" name="email" type="email" autocomplete="email" maxlength="200" required></label></div>
+   <div class="qf"><label>Full name<input id="qname" name="name" autocomplete="name" autocapitalize="words" maxlength="120" required placeholder="First and last name"></label><div class="qfl"><label for="qemail">Email</label><div class="qem"><input id="qemail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" required role="combobox" aria-autocomplete="list" aria-controls="qsug" aria-expanded="false" aria-describedby="qemhint"><ul id="qsug" role="listbox" aria-label="Email suggestions" hidden></ul></div><div id="qemhint" class="qemhint" aria-live="polite"></div></div><label>Country<select id="qcountry" name="country" autocomplete="country-name" required><option value="">Choose your country</option><optgroup label="Most common"><option>United Arab Emirates</option><option>United States</option><option>Philippines</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Saudi Arabia</option><option>Qatar</option></optgroup><optgroup label="All countries"><option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Andorra</option><option>Angola</option><option>Antigua &amp; Barbuda</option><option>Argentina</option><option>Armenia</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Barbados</option><option>Belarus</option><option>Belgium</option><option>Belize</option><option>Benin</option><option>Bhutan</option><option>Bolivia</option><option>Bosnia &amp; Herzegovina</option><option>Botswana</option><option>Brazil</option><option>Brunei</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Cape Verde</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Colombia</option><option>Comoros</option><option>Congo - Brazzaville</option><option>Congo - Kinshasa</option><option>Costa Rica</option><option>Côte d’Ivoire</option><option>Croatia</option><option>Cuba</option><option>Cyprus</option><option>Czechia</option><option>Denmark</option><option>Djibouti</option><option>Dominica</option><option>Dominican Republic</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Estonia</option><option>Eswatini</option><option>Ethiopia</option><option>Fiji</option><option>Finland</option><option>France</option><option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Grenada</option><option>Guatemala</option><option>Guinea</option><option>Guinea-Bissau</option><option>Guyana</option><option>Haiti</option><option>Honduras</option><option>Hong Kong SAR China</option><option>Hungary</option><option>Iceland</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Jamaica</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kiribati</option><option>Kosovo</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Laos</option><option>Latvia</option><option>Lebanon</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option><option>Macao SAR China</option><option>Madagascar</option><option>Malawi</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Marshall Islands</option><option>Mauritania</option><option>Mauritius</option><option>Mexico</option><option>Micronesia</option><option>Moldova</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Morocco</option><option>Mozambique</option><option>Myanmar (Burma)</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>North Korea</option><option>North Macedonia</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Palau</option><option>Palestinian Territories</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Puerto Rico</option><option>Qatar</option><option>Romania</option><option>Russia</option><option>Rwanda</option><option>Samoa</option><option>San Marino</option><option>São Tomé &amp; Príncipe</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapore</option><option>Slovakia</option><option>Slovenia</option><option>Solomon Islands</option><option>Somalia</option><option>South Africa</option><option>South Korea</option><option>South Sudan</option><option>Spain</option><option>Sri Lanka</option><option>St. Kitts &amp; Nevis</option><option>St. Lucia</option><option>St. Vincent &amp; Grenadines</option><option>Sudan</option><option>Suriname</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option><option>Thailand</option><option>Timor-Leste</option><option>Togo</option><option>Tonga</option><option>Trinidad &amp; Tobago</option><option>Tunisia</option><option>Türkiye</option><option>Turkmenistan</option><option>Tuvalu</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Uzbekistan</option><option>Vanuatu</option><option>Vatican City</option><option>Venezuela</option><option>Vietnam</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option></optgroup></select></label><label class="full"><span>Additional notes <small>(optional)</small></span><textarea id="qnotes" name="notes" rows="3" maxlength="1000" placeholder="Anything else I should know, like your website, team size or the best time to reach you"></textarea></label></div>
    <div class="hp" aria-hidden="true"><label>Leave this empty<input id="qhp" name="company_site" tabindex="-1" autocomplete="off"></label></div></fieldset>
   <div class="qdone" id="qdone" hidden><h3 tabindex="-1">Thank you!</h3><p id="qdonep"></p><div class="qdb"><a class="btn fill" href="#book" data-book>Book a meeting</a><button type="button" class="btn" id="qcopy">Copy my answers</button></div><p class="qsmall" id="qcopied" role="status">No email app? Copy your answers and send them to villagomezjhefs@gmail.com.</p></div>
   <p class="qerr" id="qerr" role="alert"></p>
@@ -756,6 +772,71 @@ const links=[...document.querySelectorAll('#links a')];
 const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>{const s=document.querySelector(a.hash);if(s)spy.observe(s)});
 
+/* Email field: domain suggestions after @, strict format, typo catch and a mail-server (MX) check */
+const EM=(()=>{
+ const DOM=["gmail.com","outlook.com","yahoo.com","hotmail.com","icloud.com","live.com","aol.com","proton.me","protonmail.com","ymail.com","msn.com","me.com","zoho.com","gmx.com","mail.com","googlemail.com","yahoo.com.ph","outlook.ph","hotmail.co.uk","yahoo.co.uk"];
+ const BIG=["gmail.com","yahoo.com","hotmail.com","outlook.com","icloud.com","live.com","aol.com","proton.me","protonmail.com"];
+ const TEMP=["mailinator.com","guerrillamail.com","10minutemail.com","tempmail.com","temp-mail.org","yopmail.com","trashmail.com","sharklasers.com","getnada.com","dispostable.com","maildrop.cc","throwawaymail.com","fakeinbox.com","mintemail.com","emailondeck.com","example.com","example.org","test.com"];
+ const RE=/^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/i;
+ const inp=$('qemail'),box=$('qsug'),hint=$('qemhint');
+ let act=-1,opts=[],okFor='',keep='';
+ const fix=v=>{v=v.trim().replace(/\s+/g,'');const k=v.lastIndexOf('@');return k<0?v:v.slice(0,k)+'@'+v.slice(k+1).toLowerCase()};
+ const dist=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1),i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]?d[i-2][j-2]+1:99);return d[a.length][b.length]};
+ const typo=dom=>{if(DOM.includes(dom))return '';let best='',bd=3;for(const k of BIG){const x=dist(dom,k);if(x<bd){bd=x;best=k}}
+  if(!best){const m={'.con':'.com','.cmo':'.com','.vom':'.com','.xom':'.com','.comm':'.com','.co':'.com','.om':'.com','.cm':'.com'};for(const t in m)if(dom.endsWith(t)&&BIG.includes(dom.slice(0,-t.length)+m[t]))best=dom.slice(0,-t.length)+m[t]}
+  return best};
+ const format=v=>{
+  if(!v)return 'Please add your email address.';
+  if(v.split('@').length!==2)return 'An email address has exactly one @, like name@gmail.com.';
+  const [l,d]=v.split('@');
+  if(!l)return 'Add the part before the @, like name@gmail.com.';
+  if(!d)return 'Add your email provider after the @, like gmail.com.';
+  if(!d.includes('.'))return 'Finish the part after the @, like gmail.com or yourcompany.com.';
+  if(!RE.test(v)||l.length>64)return 'That email address doesn\'t look right. Please check it for typos.';
+  if(TEMP.includes(d))return 'Please use your real email, not a temporary or sample address, so I can reply.';
+  return ''};
+ const close=()=>{box.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');act=-1};
+ const mark=k=>{act=k;[...box.children].forEach((li,j)=>li.setAttribute('aria-selected',j===k));if(k>=0){inp.setAttribute('aria-activedescendant','qs'+k);box.children[k].scrollIntoView({block:'nearest'})}else inp.removeAttribute('aria-activedescendant')};
+ const pick=k=>{inp.value=opts[k];close();say('');inp.focus()};
+ const say=(h,c='')=>{hint.className='qemhint'+(c?' '+c:'');hint.innerHTML=h};
+ const suggest=()=>{const v=inp.value.trim(),k=v.indexOf('@');okFor='';
+  if(k<1||v.indexOf('@',k+1)>-1){close();return}
+  const l=v.slice(0,k),d=v.slice(k+1).toLowerCase();
+  opts=DOM.filter(x=>x.startsWith(d)&&x!==d).slice(0,6).map(x=>l+'@'+x);
+  if(!opts.length){close();return}
+  box.innerHTML=opts.map((o,j)=>`<li role="option" id="qs${j}" aria-selected="false">${esc(l)}@<b>${esc(o.slice(l.length+1))}</b></li>`).join('');
+  box.hidden=false;inp.setAttribute('aria-expanded','true');mark(-1)};
+ inp.addEventListener('input',()=>{say('');$('qerr').textContent='';suggest()});
+ inp.addEventListener('focus',suggest);
+ inp.addEventListener('blur',()=>setTimeout(close,120));
+ inp.addEventListener('keydown',e=>{if(box.hidden)return;
+  if(e.key==='ArrowDown'){e.preventDefault();mark((act+1)%opts.length)}
+  else if(e.key==='ArrowUp'){e.preventDefault();mark((act-1+opts.length)%opts.length)}
+  else if((e.key==='Enter'||e.key==='Tab')&&act>=0){e.preventDefault();pick(act)}
+  else if(e.key==='Escape'){e.preventDefault();close()}});
+ box.addEventListener('mousedown',e=>e.preventDefault());
+ box.addEventListener('click',e=>{const li=e.target.closest('li');if(li)pick([...box.children].indexOf(li))});
+ hint.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.use){inp.value=b.dataset.use;say('')}else{keep=inp.value;say('');}$('qnext').click()});
+ const mx=async d=>{if(!/^https?:$/.test(location.protocol)||location.hostname.endsWith('claude.ai')||location.hostname.endsWith('claudeusercontent.com'))return null;
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),4500);
+  try{const j=await(await fetch('https://dns.google/resolve?type=MX&name='+encodeURIComponent(d),{signal:ac.signal})).json();
+   if(j.Status===3)return false;
+   const a=(j.Answer||[]).filter(x=>x.type===15);
+   if(!a.length)return false;
+   return !a.every(x=>/^0 \.?$/.test(String(x.data).trim()))}catch(x){return null}finally{clearTimeout(t)}};
+ const verify=async()=>{$('qerr').textContent='';const v=fix(inp.value);inp.value=v;close();
+  if(okFor===v)return true;
+  const f=format(v);if(f){say(esc(f),'bad');inp.focus();return false}
+  const [l,d]=v.split('@'),t=typo(d);
+  if(t&&keep!==v){say(`Did you mean <b>${esc(l+'@'+t)}</b>?<br><button type="button" class="pri" data-use="${esc(l+'@'+t)}">Yes, use ${esc(l+'@'+t)}</button><button type="button">No, mine is correct</button>`,'bad');return false}
+  const nb=$('qnext');nb.disabled=true;nb.textContent='Checking email…';say('Checking that this email can receive messages…');
+  const r=await mx(d);nb.disabled=false;nb.textContent='Send answers';
+  if(r===false){say(`<b>${esc(d)}</b> can't receive email. Please check the part after the @ for typos, or use another address.`,'bad');inp.focus();return false}
+  say('');okFor=v;return true};
+ return {fix,format,verify};
+})();
 /* Questionnaire: answers go to Jhef's Google Sheet (SHEET_URL = Apps Script web app URL); without it, a pre-filled email */
 const SHEET_URL='https://script.google.com/macros/s/AKfycbx8GUIfDyr6URgXpXZnhHQN_qhQIeG7nmbpv9FDgjTQdzjxzLP7GQW4h_HZOcrigk8Htg/exec';
 (()=>{
@@ -772,8 +853,16 @@ const SHEET_URL='https://script.google.com/macros/s/AKfycbx8GUIfDyr6URgXpXZnhHQN
   if(i===3&&!val('when'))return e.textContent='Pick a timeline.',0;
   if(i===4&&!val('type'))return e.textContent='Pick the kind of support.',0;
   if(i===5&&!bud())return e.textContent='Pick a budget range, or choose Not sure yet.',0;
-  if(i===6){if(!$('qname').value.trim())return e.textContent='Please add your name.',0;if(!$('qemail').checkValidity()||!$('qemail').value.trim())return e.textContent='Please add a valid email address.',0}
+  if(i===6){const nm=$('qname').value.trim().replace(/\s+/g,' ');$('qname').value=nm;const ne=nameErr(nm);if(ne)return e.textContent=ne,$('qname').focus(),0;const em=EM.fix($('qemail').value);$('qemail').value=em;const fe=EM.format(em);if(fe)return e.textContent=fe,$('qemail').focus(),0;if(!$('qcountry').value)return e.textContent='Please choose your country.',$('qcountry').focus(),0}
   return 1};
+ const nameErr=n=>{
+  if(!n)return 'Please add your full name.';
+  if(/[0-9@_#$%&*+=<>{}\[\]|\\/!?]/.test(n))return 'Please use letters only in your name.';
+  const w=n.split(' ');
+  if(w.length<2)return 'Please add your first and last name, for example Maria Santos.';
+  if(w.some(x=>x.replace(/[.'’-]/g,'').length<2))return 'Please write your names in full, without initials.';
+  if(w.some(x=>!/^[\p{L}][\p{L}'’.-]*$/u.test(x)))return 'Please use letters only in your name.';
+  return ''};
  const focusQ=()=>{const el=qs[i].querySelector('input,textarea');el&&el.focus({preventScroll:true})};
  $('qback').addEventListener('click',()=>{if(i>0){i--;show();focusQ()}});
  let ptr=0;f.addEventListener('pointerdown',()=>{ptr=Date.now()});
@@ -787,13 +876,14 @@ const SHEET_URL='https://script.google.com/macros/s/AKfycbx8GUIfDyr6URgXpXZnhHQN
   if(e.target.name==='who'||e.target.name==='need'){others();if(e.target.value==='Other business')return}
   if(e.target.type==='radio'&&Date.now()-ptr<1500&&i<N-1&&ok()){setTimeout(()=>{i++;show();focusQ()},180)}});
  f.addEventListener('submit',e=>{e.preventDefault();$('qnext').click()});
- $('qnext').addEventListener('click',()=>{
+ $('qnext').addEventListener('click',async()=>{
   if(!ok())return;
   if(i<N-1){i++;show();focusQ();return}
+  if(!await EM.verify())return;
   const W=val('who'),Nd=val('need');
-  const a={who:W==='Other business'?'Other business: '+$('qwho2').value.trim():W,need:Nd.map(x=>x==='Other'?'Other: '+$('qneed2').value.trim():x),pain:$('qpain').value.trim(),when:val('when'),type:val('type'),budget:proj()?(bud()==='Not sure yet'?'Not sure yet (fixed project price)':bud()+' fixed, for the project'):bud()==='Not sure yet'?'Not sure yet ('+val('basis').toLowerCase()+')':bud()+(hourly()?' per hour':' per month'),name:$('qname').value.trim(),email:$('qemail').value.trim()};
+  const a={who:W==='Other business'?'Other business: '+$('qwho2').value.trim():W,need:Nd.map(x=>x==='Other'?'Other: '+$('qneed2').value.trim():x),pain:$('qpain').value.trim(),when:val('when'),type:val('type'),budget:proj()?(bud()==='Not sure yet'?'Not sure yet (fixed project price)':bud()+' fixed, for the project'):bud()==='Not sure yet'?'Not sure yet ('+val('basis').toLowerCase()+')':bud()+(hourly()?' per hour':' per month'),name:$('qname').value.trim(),email:$('qemail').value.trim(),country:$('qcountry').value,notes:$('qnotes').value.trim()};
   {
-   const body=`Hi Jhef,\n\nHere are my answers:\n\n1. About me: ${a.who}\n2. I need help with: ${a.need.join(', ')}\n3. What's slowing me down: ${a.pain}\n4. Timeline: ${a.when}\n5. Support type: ${a.type}\n6. Budget: ${a.budget}\n\n${a.name}\n${a.email}`;
+   const body=`Hi Jhef,\n\nHere are my answers:\n\n1. About me: ${a.who}\n2. I need help with: ${a.need.join(', ')}\n3. What's slowing me down: ${a.pain}\n4. Timeline: ${a.when}\n5. Support type: ${a.type}\n6. Budget: ${a.budget}\n${a.notes?'\nNotes: '+a.notes+'\n':''}\n${a.name}\n${a.email}\n${a.country}`;
    $('qcopy').onclick=async()=>{try{await navigator.clipboard.writeText(body);$('qcopied').textContent='Answers copied. Paste them into an email to villagomezjhefs@gmail.com.'}catch(x){$('qcopied').textContent='Could not copy automatically. Please email villagomezjhefs@gmail.com.'}};
    const finish=(msg,saved)=>{$('qdonep').textContent=msg;$('qcopy').hidden=$('qcopied').hidden=!!saved;
     qs.forEach(q=>q.hidden=true);$('qnav').hidden=true;$('qerr').textContent='';$('qdone').hidden=false;
