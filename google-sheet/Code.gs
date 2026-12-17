@@ -1,11 +1,13 @@
 /**
  * Website enquiries -> Google Sheet
  *
- * Paste this into the sheet's Extensions > Apps Script, then
+ * Paste this into the sheet's Extensions > Apps Script (or a new project at script.google.com), then
  * Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
  * Each quiz answer from the website becomes one row in the "Enquiries" tab.
  */
 
+// The "Website enquiries" sheet. With this ID the script also works as a standalone project at script.google.com.
+const SHEET_ID = '1vQv9ILTk8h5pb-ShSGbnyZBE1d9k43mcUzLeUJf3Maw';
 const SHEET_NAME = 'Enquiries';
 const EMAIL_ME = true; // set to false to stop the email alert for each new enquiry
 
@@ -26,7 +28,7 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = SpreadsheetApp.openById(SHEET_ID);
     const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
 
     if (sheet.getLastRow() === 0) {
