@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jhef Villagomez</title>
+<meta name="description" content="Jhef Villagomez: sales, marketing and operations support for real estate agents, teams and brokerages. Listings, CRM, social media, landing pages and dashboards.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jhef Villagomez">
+<meta property="og:description" content="You close the deals. I handle everything else.">
+<meta property="og:image" content="https://jhefvillagomez82-eng.github.io/jhef-portfolio/thumb.jpg">
+<meta property="og:url" content="https://jhefvillagomez82-eng.github.io/jhef-portfolio/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);--alt:light-dark(#f3f5fa,#0b1633);--card:light-dark(#ffffff,#0e1a3a);
+--ink:light-dark(#0e1526,#eef1f8);--soft:light-dark(#4b556b,#a9b3c9);--line:light-dark(#e1e6ef,#1f2c4f);
+--deep:#0b1f4b;--deep2:#12306e;--acc:light-dark(#1f5fd1,#8db4ff);--sky:#8db4ff;--r:14px;
+--btnbg:light-dark(#0b1f4b,#8db4ff);--btnink:light-dark(#ffffff,#070f26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Red Hat Display","Red Hat Text",sans-serif;line-height:1.08;margin:0;font-weight:700}
+h2{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.01em}
+h3{font-size:19px}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--alt)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(16px,4vw,64px);align-items:end;margin-bottom:clamp(32px,4vw,52px)}
+.head p{color:var(--soft);font-size:17px;max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px "Red Hat Text",sans-serif;text-decoration:none;border:1.5px solid currentColor;cursor:pointer;background:none;color:inherit;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.light{background:#fff;color:var(--deep);border-color:#fff}
+.btn.fill{background:var(--btnbg);color:var(--btnink);border-color:var(--btnbg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;max-width:calc(1180px + 10vw);padding-inline:max(5vw,16px)}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px "Red Hat Display",sans-serif;white-space:nowrap}
+.mark i{width:34px;height:34px;border-radius:10px;background:var(--deep);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;letter-spacing:.02em}
+.links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:15px;font-weight:500;color:var(--soft);padding:9px 12px;border-radius:999px}
+.links a:hover,.links a.on{color:var(--ink);background:var(--alt)}
+nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--deep2),var(--deep) 60%);color:#fff;padding-bottom:clamp(120px,14vw,190px)}
+.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(140px,18vw,240px);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#cfe0ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:6px 14px 6px 8px;border-radius:999px}
+.eyebrow b{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.2)}
+.hero h1{font-size:clamp(46px,6.4vw,84px);font-weight:800;letter-spacing:-.025em;margin-top:22px}
+.punch{margin-top:18px;font:800 clamp(28px,3.2vw,42px)/1.08 "Red Hat Display",sans-serif;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.punch em{display:block;font-style:normal;background:linear-gradient(90deg,#8db4ff,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
+.creds{margin-top:12px;font:500 clamp(17px,1.7vw,20px) "Red Hat Display",sans-serif;color:#b9c8ea}
+.lead{margin-top:22px;font-size:clamp(17px,1.5vw,19px);color:#e3eafb;max-width:54ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px}
+.meta div{display:flex;flex-direction:column}
+.meta small{font-size:13px;color:#9fb0d6}
+.meta span{font-weight:600}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.portrait{position:relative;justify-self:end;width:min(100%,420px)}
+.portrait .ph{border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--deep2);box-shadow:0 30px 60px rgba(3,10,30,.45);border:1px solid rgba(255,255,255,.18)}
+.portrait .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.now{position:absolute;left:-24px;bottom:28px;display:flex;align-items:center;gap:12px;background:#fff;color:#0e1526;border-radius:14px;padding:10px 16px 10px 10px;box-shadow:0 14px 30px rgba(3,10,30,.35)}
+.now img{width:64px;height:auto}
+.now small{display:block;font-size:12px;color:#5b6478}
+.now b{font-size:15px}
+
+/* companies */
+.cos{position:relative;z-index:2;margin-top:calc(-1*clamp(70px,9vw,120px));padding-inline:max(5vw,16px)}
+.cos .wrap{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px rgba(11,31,75,.12);padding:clamp(18px,2.5vw,28px)}
+.cos p{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:14px}
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.co{font:inherit;text-align:left;cursor:pointer;color:#0e1526;transition:transform .15s,box-shadow .15s,border-color .15s;background:#fff;border:1px solid #e1e6ef;border-radius:12px;min-height:88px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center}
+.co:hover{transform:translateY(-2px);border-color:#9db8ea;box-shadow:0 10px 22px rgba(11,31,75,.12)}
+.co .v{font-size:13px;font-weight:600;color:#1f5fd1;margin-top:6px}
+.hint{font-weight:500}
+#jd{width:min(640px,calc(100vw - 32px))}
+.jdin{position:relative;padding:28px;max-height:calc(100vh - 48px);overflow:auto}
+.jdin h3{font-size:24px;padding-right:48px}
+.jdin .m{color:var(--soft);margin:4px 0 14px}
+.jdin ul{margin:0 0 22px;padding-left:18px;display:grid;gap:8px;color:var(--soft)}
+.jdin li::marker{color:var(--acc)}
+.jdin b.k{color:var(--ink)}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.co img{height:40px;width:auto;max-width:100%;object-fit:contain;object-position:left center}
+.co b{font:700 clamp(17px,1.7vw,20px)/1.1 "Red Hat Display",sans-serif}
+.co small{font-size:13px;color:#5b6478;margin-top:6px}
+
+/* stats */
+.rec .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr);gap:clamp(24px,4vw,56px)}
+.big{font:700 clamp(24px,2.4vw,30px)/1 "Red Hat Display",sans-serif}
+.big b{display:block;font-size:clamp(80px,9vw,124px);font-weight:800;letter-spacing:-.04em;color:var(--acc)}
+.ctx{margin-top:14px;color:var(--soft);font-size:17px;max-width:28ch}
+.ctx b{color:var(--ink)}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grp{background:var(--alt);border-radius:var(--r);padding:20px 22px}
+.grp h3{font-size:15px;color:var(--soft);font-weight:600;margin-bottom:4px}
+.stat{padding:14px 0;border-bottom:1px solid var(--line)}
+.stat:last-child{border:0;padding-bottom:0}
+.stat b{display:block;font:700 clamp(30px,3vw,40px)/1 "Red Hat Display",sans-serif;color:var(--acc)}
+.stat span{display:block;margin-top:6px;color:var(--soft);font-size:15px;line-height:1.4}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,64px)}
+.about .txt>p{font-size:clamp(18px,1.7vw,21px);max-width:60ch}
+.about .txt>p+p{margin-top:14px;color:var(--soft);font-size:17px}
+.about h3{font-size:15px;color:var(--soft);font-weight:600;margin:30px 0 12px}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.vals div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.vals b{display:block;font:700 17px/1.25 "Red Hat Display",sans-serif;margin-bottom:6px}
+.vals span{color:var(--soft);font-size:15px;line-height:1.5}
+.skx{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:14px;align-items:stretch}
+.stabs{display:flex;flex-direction:column;gap:8px}
+.stabs button{display:flex;align-items:center;gap:12px;text-align:left;font:600 16px "Red Hat Text",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:56px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.stabs button:hover{transform:translateX(3px);border-color:var(--acc)}
+.stabs svg{flex:none;width:32px;height:32px;padding:6px;border-radius:9px;background:var(--alt);color:var(--acc)}
+.stabs small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+.stabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.stabs button[aria-selected=true] small{color:#b9c8ea}
+.stabs button[aria-selected=true] svg{background:rgba(255,255,255,.14);color:#fff}
+.spanel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.5vw,26px);display:flex;flex-direction:column;gap:16px}
+.spanel.in{animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}}
+.spanel p{color:var(--soft);font-size:16px}
+.spanel .chips span{background:var(--alt);border-color:transparent}
+.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto}
+.proof div{border-radius:12px;padding:14px 16px;background:linear-gradient(150deg,var(--deep2),var(--deep));color:#fff}
+.proof b{display:block;font:800 clamp(26px,2.6vw,32px)/1 "Red Hat Display",sans-serif;color:var(--sky)}
+.proof span{display:block;margin-top:6px;font-size:14px;color:#cfd8ec;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:500}
+.chips.ind span{background:var(--alt);border-color:transparent}
+
+/* experience */
+.tl{--lab:clamp(110px,17vw,190px);margin-bottom:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px}
+.yrs{display:grid;grid-template-columns:repeat(6,1fr);font-size:13px;color:var(--soft);margin-left:var(--lab);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.row{width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;border-radius:8px;cursor:pointer;display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;padding:8px 0}
+.row:hover{background:var(--alt)}
+.row span{font-size:14px;font-weight:500;padding-right:12px}
+.track{position:relative;height:14px;background:var(--alt);border-radius:999px}
+.bar{position:absolute;top:0;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--deep2),#1f5fd1)}
+.jobs{display:grid;gap:16px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:clamp(16px,4vw,48px)}
+.jlogo{height:44px;display:flex;align-items:center;margin-bottom:14px}
+.jlogo img{height:100%;width:auto;max-width:180px;object-fit:contain;object-position:left center;background:#fff;border-radius:8px;padding:6px 8px;border:1px solid #e1e6ef}
+.jlogo b{font:800 18px "Red Hat Display",sans-serif;background:#fff;border:1px solid #e1e6ef;border-radius:8px;padding:8px 10px}
+.job h3{font-size:clamp(20px,2vw,24px)}
+.job .m{color:var(--soft);font-size:15px;margin-top:4px}
+.when{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:999px;padding:4px 12px}
+.title{font-weight:600;font-size:17px;margin-bottom:10px}
+.job ul{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--soft)}
+.job li::marker{color:var(--acc)}
+.job b.k{color:var(--ink);font-weight:600}
+details.more{margin-top:10px}
+details.more summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:40px;display:inline-flex;align-items:center;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";margin-left:8px;font-size:18px}
+details.more[open] summary::after{content:"–"}
+details.more ul{margin-top:6px}
+
+/* work */
+.builds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:clamp(32px,4vw,48px)}
+.builds div{background:var(--alt);border-radius:var(--r);padding:20px}
+.builds svg{width:34px;height:34px;padding:7px;border-radius:10px;background:var(--deep);color:#fff;display:block;margin-bottom:14px}
+.builds b{display:block;font:700 18px "Red Hat Display",sans-serif}
+.builds span{color:var(--soft);font-size:15px}
+.wbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:500 15px "Red Hat Text",sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--soft);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--btnbg);border-color:var(--btnbg);color:var(--btnink)}
+.addw{margin-left:auto}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+.post{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.post:not(.empty):hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(11,31,75,.14)}
+.post .img{aspect-ratio:4/5;background:var(--alt);display:grid;place-items:center;overflow:hidden;position:relative}
+.post img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .35s}
+.post .img.wide img{object-fit:contain;object-position:center}
+.post .zoom{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.post .zoom:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.post:hover .zoom img,.post:hover .zoom video{transform:scale(1.03)}
+.post video{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .35s}
+.post .img.wide video{object-fit:contain;object-position:center}
+.post .vbadge{position:absolute;left:10px;top:10px;background:rgba(11,31,75,.82);color:#fff;font:700 11px/1 "Red Hat Text",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px;pointer-events:none}
+#lb video{display:block;max-width:min(92vw,900px);max-height:84vh;border-radius:14px;margin:auto;background:#000}
+#lb{border:0;padding:0;background:transparent;max-width:min(92vw,900px);max-height:92vh;overflow:visible}
+#lb::backdrop{background:rgba(3,10,30,.82)}
+#lb img{display:block;max-width:min(92vw,900px);max-height:84vh;border-radius:14px;margin:auto}
+#lb p{color:#fff;text-align:center;margin:12px 0 0;font:600 16px "Red Hat Text",sans-serif}
+#lb button{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0b1f4b;font-size:22px;cursor:pointer}
+.post figcaption{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1;font-size:15px}
+.post figcaption b{font:700 18px/1.25 "Red Hat Display",sans-serif}
+.post figcaption small{color:var(--soft);font-size:14px;line-height:1.5}
+.cat{align-self:flex-start;font-size:12px;font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:999px;padding:3px 10px}
+.vlink{margin-top:auto;padding-top:6px;font-weight:600;color:var(--acc);text-decoration:none}
+.vlink:hover{text-decoration:underline}
+.own{display:flex;gap:8px;margin-top:8px}
+.own button{font:600 14px "Red Hat Text",sans-serif;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
+.own button.warn{background:#c62828;color:#fff;border-color:#c62828}
+.empty .img{color:var(--soft);font-size:14px;text-align:center;padding:16px;border-bottom:1px dashed var(--line)}
+.empty svg{width:44px;height:44px;margin:0 auto 10px;display:block;opacity:.6}
+.note{margin-top:18px;font-size:14px;color:var(--soft)}
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(7,15,38,.6)}
+#wf{display:flex;flex-direction:column;padding:24px;max-height:calc(100vh - 48px);overflow:auto}
+#wf h3{font-size:22px;margin-bottom:6px}
+#wf label{font-weight:600;font-size:14px;margin:14px 0 6px}
+#wf input,#wf select,#wf textarea{font:16px "Red Hat Text",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+#wf input[type=file]{padding:8px}
+.prev img{margin-top:10px;max-height:160px;border-radius:8px;border:1px solid var(--line)}
+.err{color:#c62828;font-size:14px;min-height:1em;margin-top:12px}
+.dbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+
+/* skills */
+.marq{overflow:hidden;margin:0 calc(-1*max(5vw,16px)) 12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.belt{display:flex;width:max-content;animation:slide 48s linear infinite}
+.belt.rev{animation-direction:reverse;animation-duration:58s}
+.marq:hover .belt{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.dup{display:contents}
+.tile{display:flex;align-items:center;gap:12px;margin-right:12px;background:#fff;color:#0e1526;border:1px solid #e1e6ef;border-radius:14px;padding:12px 18px;font-weight:600;white-space:nowrap;box-shadow:0 4px 12px rgba(11,31,75,.05)}
+.tile img{width:30px;height:30px;object-fit:contain}
+.tile i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-style:normal;color:#fff;font-size:13px;font-weight:700}
+.tile em{font-style:normal;font-size:12px;font-weight:600;color:#1f5fd1;background:#e8f0ff;border-radius:999px;padding:2px 8px}
+@media(prefers-reduced-motion:reduce){.belt{flex-wrap:wrap;width:auto;padding-inline:max(5vw,16px)}.dup{display:none}.tile{margin-bottom:10px}}
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:clamp(28px,4vw,44px)}
+.tools h3{font-size:15px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--acc)}
+.tools ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;color:var(--soft);font-size:15px}
+
+/* education */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,30px);display:flex;gap:18px}
+.card i{flex:none;width:52px;height:52px;border-radius:14px;background:var(--deep);color:#fff;display:grid;place-items:center;font:800 17px "Red Hat Display",sans-serif;font-style:normal}
+.card h3{font-size:clamp(19px,2vw,22px)}
+.card .m{margin-top:4px;color:var(--soft);font-size:15px}
+.card .deg{margin-top:10px;font-weight:500}
+.hon{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:999px;padding:4px 12px}
+.certs{margin-top:16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.certs div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.certs b{display:block;font:800 22px "Red Hat Display",sans-serif;color:var(--acc)}
+.certs span{display:block;margin-top:4px;font-size:14px;color:var(--soft);line-height:1.4}
+
+/* contact */
+.contact{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--deep2),var(--deep) 60%);color:#fff;padding-bottom:clamp(140px,16vw,220px)}
+.contact .wrap{position:relative}
+.contact h2{font-size:clamp(34px,4.6vw,54px);font-weight:800;max-width:20ch}
+.contact .sub{color:#cfd8ec;margin-top:14px;max-width:56ch;font-size:17px}
+.qz{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px rgba(11,31,75,.1);padding:clamp(20px,3.5vw,36px)}
+.qtop{display:flex;align-items:center;gap:16px;margin-bottom:22px;font-size:14px;font-weight:600;color:var(--soft)}
+.qbar{flex:1;height:6px;border-radius:9px;background:var(--alt);overflow:hidden}
+.qbar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--acc),#4ade80);border-radius:9px;transition:width .3s}
+.qs{border:0;margin:0;padding:0;min-width:0}
+.qs legend{font:700 clamp(21px,2.4vw,26px)/1.25 "Red Hat Display",sans-serif;margin-bottom:16px;padding:0}
+.qs legend small{display:block;font:500 15px "Red Hat Text",sans-serif;color:var(--soft);margin-top:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opts span{display:flex;align-items:center;min-height:56px;padding:12px 16px 12px 46px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;transition:border-color .15s,background .15s;position:relative}
+.opts span::before{content:"";position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;border:2px solid var(--soft);border-radius:50%}
+.opts input[type=checkbox]+span::before{border-radius:5px}
+.opts label:hover span{border-color:var(--acc)}
+.opts input:checked+span{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.opts input:checked+span::before{border-color:var(--acc);background:var(--acc);box-shadow:inset 0 0 0 3px var(--card)}
+.opts input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.qs textarea,.qf input{width:100%;box-sizing:border-box;font:16px/1.5 "Red Hat Text",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.qs textarea:focus,.qf input:focus{outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent);border-color:var(--acc)}
+.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qf label{font-weight:600;font-size:15px;display:grid;gap:6px}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.qnav #qnext{margin-left:auto}
+.qerr{color:light-dark(#b42318,#ff9b8f);font-weight:600;margin:14px 0 0;min-height:0}
+.qerr:empty{display:none}
+.qdone{text-align:center;padding:12px 0}
+.qdb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.qsmall{font-size:14px;color:var(--soft);margin-top:14px}
+.qdone h3{font-size:28px}
+.qdone p{color:var(--soft);margin:8px auto 20px;max-width:46ch}
+@media (max-width:600px){.qf{grid-template-columns:1fr}.qnav .btn{flex:1}}
+.book{display:grid;grid-template-columns:auto 1fr auto;gap:18px 22px;align-items:center;margin-top:34px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:22px 24px;max-width:900px}
+.book>svg{width:52px;height:52px;padding:12px;border-radius:14px;background:#fff;color:var(--deep)}
+.book h3{font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.book .bt p{color:#cfd8ec;margin-top:4px;font-size:16px}
+.book .bb{display:flex;gap:10px;flex-wrap:wrap}
+.soon{font:600 12px/1 "Red Hat Text",sans-serif;letter-spacing:.04em;text-transform:uppercase;background:#4ade80;color:#06301a;border-radius:999px;padding:5px 9px}
+.book.mail{margin-top:14px}
+.book .addr{display:inline-block;margin-top:4px;color:#cfe0ff;font-size:17px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.book .addr:hover{text-decoration:underline}
+.bnote{grid-column:1/-1;color:#cfd8ec;font-size:15px;min-height:0}
+.bnote:empty{display:none}
+@media (max-width:760px){.book{grid-template-columns:1fr}.book .bb{flex-direction:column}.book .bb .btn{text-align:center;justify-content:center}}
+.clist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.clist div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:18px 20px}
+.clist small{display:block;color:#a9b6d3;font-size:14px;margin-bottom:4px}
+.clist a,.clist p{font-size:clamp(17px,1.6vw,19px);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.clist a:hover{text-decoration:underline}
+.contact .btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+#copied{color:#cfd8ec;font-size:15px}
+.contact :focus-visible,.hero :focus-visible{outline-color:#fff}
+footer{background:#06112d;color:#8f9bb8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:20px max(5vw,16px);max-width:calc(1180px + 10vw)}
+
+@media(max-width:960px){
+ .hero .wrap{grid-template-columns:1fr}
+ .portrait{justify-self:start;width:min(100%,360px);order:-1}
+ .now{left:auto;right:-12px}
+ .rec .wrap,.head,.about,.job{grid-template-columns:1fr}
+ .ctx{max-width:none}
+ .logos,.builds,.tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .certs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .links,nav .btn{display:none}
+}
+@media(max-width:600px){
+ .groups,.cards,.gallery,.clist,.vals,.skx{grid-template-columns:1fr}
+ .stabs{display:grid;grid-template-columns:1fr 1fr}
+ .stabs small{display:none}
+ .certs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .now{right:8px;bottom:14px}
+ .yrs{font-size:12px}
+ .card{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="sky" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice">
+  <g fill="#fff" fill-opacity=".04">
+   <path d="M0 240V170h50v-30h40v50h30v-70h44v90h36v-60h50v40h40v-90h36v110h44v-50h40v70h36v-100h50v60h40v-40h44v80h36v-120h40v100h50v-70h36v40h44v-90h40v110h36v-60h50v80h40v-50h44v-30h36v70h40v-90h50v100h36v-40h44v60h40V240z"/>
+  </g>
+  <g fill="#fff" fill-opacity=".07">
+   <path d="M150 240V120q4-70 64-92q-26 64-20 212z"/><path d="M212 26v-14h3v14z"/>
+   <path d="M330 240V112h18v-16h26v16h18v128z"/>
+   <path d="M430 240V150l30-30 30 30v90z"/>
+   <path d="M560 240V96h22v-24h8v24h22v144z"/>
+   <path d="M690 240V130h56v110z"/>
+   <path d="M820 240V60h10V44h6v16h10v180z"/>
+   <path d="M1012 240V150h12v-46h10V64h8V22l4-22 4 22v42h8v40h10v46h12v90z"/>
+   <path d="M1150 240V104c0-14 12-26 26-26s26 12 26 26v136z"/>
+   <path d="M1260 240V136h40l20-24v128z"/>
+   <path d="M1350 240V90h30v150z"/>
+  </g>
+  <g fill="#fff" fill-opacity=".1">
+   <path d="M0 240v-40h120v-20h80v30h140v-24h110v34h160v-18h120v28h150v-30h110v20h170v-26h130v36h150V240z"/>
+  </g>
+ </symbol>
+</svg>
+
+<nav aria-label="Sections"><div class="wrap">
+ <a class="mark" href="#top"><i>JV</i>Jhef Villagomez</a>
+ <div class="links" id="links">
+  <a href="#about">Services</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#education">Education</a>
+ </div>
+ <a class="btn fill" href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow"><b></b>Partnership &amp; Operations Coordinator · REMAX Premier</span>
+   <h1>Jhef Villagomez</h1>
+   <p class="creds">CHRA · CB · SO2</p>
+   <p class="punch">You close the deals. <em>I handle everything else.</em></p>
+   <div class="meta">
+    <div><small>Experience</small><span>5+ years</span></div>
+    <div><small>Languages</small><span>English, Filipino</span></div>
+   </div>
+   <div class="btns">
+    <a class="btn light" href="#book" data-book>Book a meeting</a>
+    <a class="btn" href="#work">View my work</a>
+   </div>
+  </div>
+  <div class="portrait">
+   <div class="ph"><img src="jhef.jpg" alt="Portrait of Jhef Villagomez" width="600" height="600" fetchpriority="high"></div>
+  </div>
+ </div>
+ <svg class="sky" aria-hidden="true"><use href="#sky"/></svg>
+</header>
+
+<section class="cos" aria-label="Companies"><div class="wrap">
+ <p>Companies I've worked with <span class="hint">· click a company to see my responsibilities</span></p>
+ <div class="logos" id="cos"></div>
+</div></section>
+
+<dialog id="jd" aria-labelledby="jdt"><div class="jdin">
+ <button type="button" class="x" id="jdx" aria-label="Close">×</button>
+ <div class="jlogo" id="jdl"></div>
+ <h3 id="jdt"></h3>
+ <p class="m" id="jdm"></p>
+ <p class="title" id="jdr"></p>
+ <ul id="jdp"></ul>
+</div></dialog>
+
+<section class="band rec" aria-label="Track record"><div class="wrap">
+ <div>
+  <p class="big"><b>5+</b>years</p>
+  <p class="ctx">across <b>4 companies</b> in <b>3 countries</b>: UAE, USA and the Philippines</p>
+ </div>
+ <div class="groups" id="figs"></div>
+</div></section>
+
+<section class="band alt" id="about"><div class="wrap about">
+ <h2>How I can help</h2>
+ <div class="txt">
+  <p>Less time on admin, more time closing. I'm the operations and marketing support that keeps a real estate business organized, visible and growing.</p>
+  <p>I've managed 120+ listings a month from launch to closing, grown a team's social media engagement by 150%+ and kept CRMs of 20,000+ records accurate. I also build the landing pages, websites, internal CRMs and dashboards that make it all run faster, using GoHighLevel, Webflow, Lovable and Claude Code.</p>
+  <div class="vals">
+   <div><b>Listings and CRM, handled</b><span>Every listing taken from launch to closing: live, compliant and tracked. Every contact in the right place.</span></div>
+   <div><b>Marketing that brings leads</b><span>Social, email and landing pages that keep your brand in front of buyers and sellers.</span></div>
+   <div><b>Systems that save hours</b><span>SOPs, dashboards and AI-built tools that cut busywork from your week.</span></div>
+  </div>
+  <h3>What I bring</h3>
+  <div class="skx"><div class="stabs" role="tablist" aria-label="Skill areas" id="stabs"></div><div class="spanel" role="tabpanel" id="spanel" tabindex="0"></div></div>
+  <h3>Industries</h3>
+  <div class="chips ind" id="ind"></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="work"><div class="wrap">
+ <div class="head"><h2>Selected work</h2><p>Landing pages, websites, internal CRMs and dashboards built with AI and no-code tools, plus social media and listing marketing for real estate teams.</p></div>
+ <div class="builds" id="builds"></div>
+ <div class="wbar"><div class="filters" id="filters"></div><button type="button" class="btn fill addw" id="addw" hidden>+ Add work</button></div>
+ <div class="gallery" id="gallery"></div>
+ <dialog id="lb" aria-label="Work preview"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><video id="lbv" controls playsinline loop hidden></video><p id="lbt"></p></dialog>
+ <p class="note" id="worknote"></p>
+ <dialog id="dlg" aria-labelledby="dlgt">
+  <form id="wf" novalidate>
+   <h3 id="dlgt">Add work</h3>
+   <label for="wimg">Image</label>
+   <input type="file" id="wimg" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml">
+   <div class="prev" id="wprev"></div>
+   <label for="wtitle">Title</label>
+   <input id="wtitle" maxlength="80" placeholder="e.g. Listing launch landing page">
+   <label for="wcat">Type</label>
+   <select id="wcat"></select>
+   <label for="wnote">Short description</label>
+   <textarea id="wnote" maxlength="240" rows="3" placeholder="What it is, the tools used and the result"></textarea>
+   <label for="wlink">Link (optional)</label>
+   <input id="wlink" type="url" placeholder="https://">
+   <p class="err" id="werr" role="alert"></p>
+   <div class="dbtns"><button type="button" class="btn" id="wcancel">Cancel</button><button type="submit" class="btn fill" id="wsave">Save</button></div>
+  </form>
+ </dialog>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+ <div class="head"><h2>Tools &amp; skills</h2><p>From the latest AI builders to everyday CRM, marketing, reporting and bookkeeping platforms.</p></div>
+ <div class="marq" aria-label="Tool logos"><div class="belt" id="belt1"></div></div>
+ <div class="marq"><div class="belt rev" id="belt2"></div></div>
+ <div class="tools" id="toolgrid"></div>
+</div></section>
+
+<section class="band alt" id="education"><div class="wrap">
+ <div class="head"><h2>Education &amp; certifications</h2><p>Business administration with a focus on leadership and human capital, backed by HR, bookkeeping and safety credentials.</p></div>
+ <div class="cards">
+  <div class="card"><i>FEU</i><div>
+   <h3>Far Eastern University</h3>
+   <p class="m">Manila City, Philippines · July 2026</p>
+   <p class="deg">Bachelor of Science in Business Administration, major in Leadership and Human Capital Management</p>
+   <span class="hon">Dean's Lister</span>
+  </div></div>
+  <div class="card"><i>UC</i><div>
+   <h3>University of the Cordilleras</h3>
+   <p class="m">Baguio City, Philippines · July 2021</p>
+   <p class="deg">Diploma in Accountancy, Business, and Management</p>
+   <span class="hon">With Honors</span>
+  </div></div>
+ </div>
+ <div class="certs" id="certs"></div>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+ <div class="head"><h2>What do you need help with?</h2><p>Answer 5 quick questions. It takes about a minute, and your answers come straight to my inbox so I can reply with how I'd help.</p></div>
+ <form class="qz" id="qz" novalidate>
+  <div class="qtop"><span id="qstep">Question 1 of 5</span><div class="qbar"><i id="qfill"></i></div></div>
+  <fieldset class="qs" data-q="0"><legend>What best describes you?</legend>
+   <div class="opts"><label><input type="radio" name="who" value="Real estate agent or team"><span>Real estate agent or team</span></label><label><input type="radio" name="who" value="Brokerage"><span>Brokerage</span></label><label><input type="radio" name="who" value="Developer"><span>Developer</span></label><label><input type="radio" name="who" value="Other business"><span>Other business</span></label></div></fieldset>
+  <fieldset class="qs" data-q="1" hidden><legend>What do you need help with? <small>Choose all that apply</small></legend>
+   <div class="opts"><label><input type="checkbox" name="need" value="Listings and portals"><span>Listings and portals</span></label><label><input type="checkbox" name="need" value="Social media and marketing"><span>Social media and marketing</span></label><label><input type="checkbox" name="need" value="CRM setup or cleanup"><span>CRM setup or cleanup</span></label><label><input type="checkbox" name="need" value="Landing page or website"><span>Landing page or website</span></label><label><input type="checkbox" name="need" value="Dashboards and reporting"><span>Dashboards and reporting</span></label><label><input type="checkbox" name="need" value="Recruitment and admin"><span>Recruitment and admin</span></label></div></fieldset>
+  <fieldset class="qs" data-q="2" hidden><legend><label for="qpain">What's slowing you down most right now?</label></legend>
+   <textarea id="qpain" name="pain" rows="4" maxlength="1000" placeholder="For example: listings take too long to go live, or leads get lost in the CRM"></textarea></fieldset>
+  <fieldset class="qs" data-q="3" hidden><legend>How soon do you need help?</legend>
+   <div class="opts"><label><input type="radio" name="when" value="As soon as possible"><span>As soon as possible</span></label><label><input type="radio" name="when" value="Within a month"><span>Within a month</span></label><label><input type="radio" name="when" value="Just exploring"><span>Just exploring</span></label></div></fieldset>
+  <fieldset class="qs" data-q="4" hidden><legend>What kind of support are you looking for?</legend>
+   <div class="opts"><label><input type="radio" name="type" value="One-off project"><span>One-off project</span></label><label><input type="radio" name="type" value="Part-time, ongoing"><span>Part-time, ongoing</span></label><label><input type="radio" name="type" value="Full-time"><span>Full-time</span></label></div></fieldset>
+  <fieldset class="qs" data-q="5" hidden><legend>Where should I send my reply?</legend>
+   <div class="qf"><label>Your name<input id="qname" name="name" autocomplete="name" maxlength="120" required></label><label>Email<input id="qemail" name="email" type="email" autocomplete="email" maxlength="200" required></label></div></fieldset>
+  <div class="qdone" id="qdone" hidden><h3 tabindex="-1">Thank you!</h3><p id="qdonep"></p><div class="qdb"><a class="btn fill" href="#book" data-book>Book a meeting</a><button type="button" class="btn" id="qcopy">Copy my answers</button></div><p class="qsmall" id="qcopied" role="status">No email app? Copy your answers and send them to villagomezjhefs@gmail.com.</p></div>
+  <p class="qerr" id="qerr" role="alert"></p>
+  <div class="qnav" id="qnav"><button type="button" class="btn" id="qback" hidden>Back</button><button type="button" class="btn fill" id="qnext">Next</button></div>
+ </form>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+ <h2>Let's get your business running smoother.</h2>
+ <p class="sub">Need help with listings, marketing, CRM or operations, or a landing page or dashboard built? Tell me what you're working on and I'll get back to you.</p>
+ <div class="book" id="book">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg>
+  <div class="bt"><h3>Book a meeting <span class="soon" id="booksoon">Coming soon</span></h3><p>Pick a time for a free 15-minute discovery call, or answer 5 quick questions so I can see what you need.</p></div>
+  <div class="bb"><a class="btn light" href="#book" data-book id="bookbtn">Book a meeting</a><a class="btn" href="#quiz">Answer 5 questions</a></div>
+  <p class="bnote" id="booknote" role="status"></p>
+ </div>
+ <div class="book mail">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+  <div class="bt"><h3>Prefer email?</h3><a class="addr" href="mailto:villagomezjhefs@gmail.com">villagomezjhefs@gmail.com</a></div>
+  <div class="bb"><a class="btn light" href="mailto:villagomezjhefs@gmail.com">Send an email</a><button class="btn" id="copy" type="button">Copy address</button></div>
+  <p class="bnote" id="copied" role="status"></p>
+ </div>
+</div>
+<svg class="sky" aria-hidden="true"><use href="#sky"/></svg>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Jhef Villagomez</span><span>Sales · Marketing · Operations</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const cos=[["REMAX Premier","Dubai, UAE","#dc1c2e","logos/co-remax.png"],["Keller Williams Realty","United States · remote","#b40101","logos/co-kw.svg"],["Westcon-Comstor","Makati City, Philippines","#134278","logos/co-westcon.svg"],["Houston Astros","Houston, Texas, USA","#eb6e1f","logos/co-astros.svg"]];
+$('cos').innerHTML=cos.map(([n,w,c,img],i)=>`<button type="button" class="co" data-j="${i}" aria-label="${n}: show responsibilities">${img?`<img src="${img}" alt="" loading="lazy">`:`<b style="color:${c}">${n}</b>`}<small>${img?n+' · ':''}${w}</small><span class="v">Responsibilities →</span></button>`).join('');
+
+const figs=[["Real estate operations",[["120+","Property listings managed per month, from launch to closing"],["20+","Listing launches coordinated in a single day (record)"],["30+","Active transaction milestones tracked"]]],
+ ["Marketing & growth",[["150%+","Growth in social media engagement and followers"],["15+","Digital campaigns executed every month"],["10+","SOPs written to standardize workflows"]]],
+ ["Data & CRM",[["20,000+","CRM records verified and maintained across APAC and EMEA"],["10,000+","Real estate contacts managed in the brokerage CRM"],["6","Industries supported, from property to energy"]]]];
+$('figs').innerHTML=figs.map(([h,l])=>`<div class="grp"><h3>${h}</h3>${l.map(([b,t])=>`<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('')}</div>`).join('');
+
+const sk=[
+ {t:"Marketing & leads",d:"Campaigns, content and pages that keep you visible",i:'<path d="M4 10v4l10 5V5L4 10z"/><path d="M14 9a3 3 0 010 6M18 7a6 6 0 010 10"/>',p:"Getting your brand and listings in front of buyers and sellers, and turning that attention into leads.",c:["Digital marketing & campaigns","Social media, email & web content","Lead generation & nurturing","Listing launch & marketing collateral","Landing pages"],n:[["150%+","Social media engagement growth"],["15+","Digital campaigns every month"]]},
+ {t:"Real estate operations",d:"Listings from launch to closing",i:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>',p:"Running the listing pipeline end to end, with Dubai portals, permits and compliance handled.",c:["Listing-to-closing coordination","Property Finder, Bayut & Dubizzle","Dubai listing compliance (DLD, RERA, Trakheesi)","Agent recruitment & onboarding","Partnership & developer coordination"],n:[["120+","Listings a month, launch to closing"],["20+","Listing launches in a single day"]]},
+ {t:"CRM & data",d:"Clean records and clear reporting",i:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',p:"Keeping every contact accurate and every report reliable, so decisions are based on good data.",c:["CRM administration & databases","Data research, QA & reporting","Power BI reporting","Internal CRMs & dashboards"],n:[["20,000+","CRM records verified and maintained"],["10,000+","Real estate contacts managed"]]},
+ {t:"Business support",d:"Systems, admin and client care",i:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/>',p:"The day-to-day backbone: admin, client service and the processes that make a team run smoothly.",c:["Business operations & admin support","Customer service & client relations","Account management & process improvement","Transaction & commission tracking"],n:[["10+","SOPs written to standardize work"],["30+","Transaction milestones tracked"]]}];
+let si=0;
+const tabs=$('stabs'),pan=$('spanel');
+tabs.innerHTML=sk.map((x,i)=>`<button type="button" role="tab" id="st${i}" aria-controls="spanel" aria-selected="${i===0}" tabindex="${i===0?0:-1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${x.i}</svg><span>${x.t}<small>${x.d}</small></span></button>`).join('');
+const showSk=(i,focus)=>{
+ si=i;const x=sk[i];
+ [...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ if(focus)tabs.children[i].focus();
+ pan.setAttribute('aria-labelledby','st'+i);
+ pan.innerHTML=`<p>${x.p}</p><div class="chips">${x.c.map(c=>`<span>${c}</span>`).join('')}</div><div class="proof">${x.n.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div>`;
+ pan.classList.remove('in');void pan.offsetWidth;pan.classList.add('in');
+};
+tabs.addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)showSk([...tabs.children].indexOf(b))});
+tabs.addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();showSk((si+k+sk.length)%sk.length,true)}});
+showSk(0);
+const ind=["Real estate & property brokerage","IT & technology distribution","Sports & entertainment retail","Oil & energy","Logistics & supply chain","Manpower & staffing"];
+$('ind').innerHTML=ind.map(i=>`<span>${i}</span>`).join('');
+
+const m=(y,mo)=>(y-2021)*12+(mo-1),T=72;
+const jobs=[
+ {co:"REMAX Premier",short:"REMAX Premier",hide:1,logo:"logos/co-remax.png",where:"Dubai, UAE",role:"Partnership and Operations Coordinator",when:"Nov 2026 – Present",s:m(2026,11),e:T,pts:[
+  "Coordinate property listings on <b class=k>Property Finder, Bayut and Dubizzle</b>, uploading photos, videos, floor plans and descriptions and keeping the CRM in sync.",
+  "Support listing compliance by preparing <b class=k>Trakheesi advertising permits</b> and checking listing details against Dubai Land Department (DLD) and RERA requirements.",
+  "Support <b class=k>agent recruitment and onboarding</b>: sourcing candidates, coordinating interviews, and guiding new agents through DREI training, RERA registration and broker card (BRN) paperwork.",
+  "Coordinate partnerships with developers, property portals and service providers, including developer registrations and partner communications.",
+  "Provide administrative and operations support to the sales and leasing team, managing documentation, invoices and day-to-day priorities."]},
+ {co:"Keller Williams Realty",short:"Keller Williams",logo:"logos/co-kw.svg",where:"Remote",role:"Real Estate Admin | Marketing & Operations Support",when:"Nov 2021 – Sep 2026",s:m(2021,11),e:m(2026,9)+1,pts:[
+  "Managed <b class=k>120+ property listings per month from launch to closing</b>, overseeing listing administration, transaction coordination, CRM management and commission processing.",
+  "Increased social media engagement and follower growth by <b class=k>150%+</b> through targeted content strategies and consistent digital marketing campaigns.",
+  "Supported lead generation and pipeline management while maintaining a database of <b class=k>10,000+ contacts</b> through prospect research, skip tracing and CRM maintenance.",
+  "Coordinated up to <b class=k>20+ property listing launches in a single day</b>, including MLS updates, marketing collateral, property updates and compliance documentation.",
+  "Executed <b class=k>15+ digital marketing campaigns monthly</b> across social media, email, websites and landing pages to strengthen brand visibility and lead generation.",
+  "Developed <b class=k>10+ standard operating procedures</b> to standardize workflows and improve operational consistency and CRM accuracy.",
+  "Tracked <b class=k>30+ active transaction milestones</b>, accounts receivable items and agent commission requests to support timely processing and accurate reporting.",
+  "Provided executive and operational support to brokerage leadership, coordinating business systems, documentation and day-to-day priorities."]},
+ {co:"Westcon-Comstor Philippines",short:"Westcon-Comstor",logo:"logos/co-westcon.svg",where:"Makati City, Philippines",role:"Data Operations Associate",when:"Apr 2023 – May 2024",s:m(2023,4),e:m(2024,5)+1,pts:[
+  "Maintained and enriched <b class=k>20,000+ customer and prospect CRM records</b> across <b class=k>APAC and EMEA</b>, supporting reliable business data and account research.",
+  "Used <b class=k>Power BI</b> to organize, analyze and visualize data for operational reporting and business insights.",
+  "Cleansed, standardized and validated datasets to improve data quality and reporting reliability.",
+  "Conducted data mining, web research and skip tracing to identify and verify business contacts before they entered the CRM.",
+  "Applied quality assurance and data governance procedures and collaborated with cross-functional teams on CRM optimization."]},
+ {co:"Houston Astros",short:"Houston Astros",logo:"logos/co-astros.svg",where:"Houston, Texas, USA",role:"Retail Sales Associate",when:"May 2024 – Aug 2024",s:m(2024,5),e:m(2024,8)+1,pts:[
+  "Delivered consultative customer service by identifying customer needs, recommending suitable merchandise and creating positive shopping experiences.",
+  "Supported retail sales through product recommendations, upselling and cross-selling to encourage purchases and improve customer satisfaction.",
+  "Assisted with onboarding and training new team members on customer service practices, sales procedures and store operations.",
+  "Processed point-of-sale transactions accurately while assisting customers with payments, returns and product inquiries.",
+  "Maintained product availability through inventory replenishment, stock organization and visual merchandising.",
+  "Resolved customer concerns professionally while maintaining service standards in a fast-paced retail environment.",
+  "Supported promotional campaigns, merchandise displays and sales initiatives to improve product visibility and encourage purchases.",
+  "Collaborated with team members to maintain efficient store operations and deliver consistent service during high-traffic events."]}
+];
+const li=a=>a.map(p=>`<li>${p}</li>`).join('');
+const ic={page:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h4"/>',site:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',crm:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 6h5M16 10h5M18 14h3"/>',dash:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/>'};
+const builds=[["page","Landing pages","Lead capture and campaign pages"],["site","Websites","Business and personal sites"],["crm","Internal CRM","Pipelines and contact management"],["dash","Dashboards","Reporting and performance tracking"]];
+$('builds').innerHTML=builds.map(([i,b,s])=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">${ic[i]}</svg><b>${b}</b><span>${s}</span></div>`).join('');
+
+/* Selected work: items saved from the page live in db "works"; baked holds permanent copies */
+const CATS=["Listing marketing","Social media","Branding","Landing page","Website","Internal CRM","Dashboard","Other"];
+$('wcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+const baked=[
+ {title:"New Listing",cat:"Listing marketing",note:"Animated launch reel that walks viewers from curb appeal to the kitchen.",src:"work/briarwood.jpg",video:"work/briarwood.mp4"},
+ {title:"Open House",cat:"Listing marketing",note:"Animated open house reel with date, time, price and a pool reveal.",src:"work/oh-1620.jpg",video:"work/oh-1620.mp4"},
+ {title:"Open House: Twilight Tour",cat:"Listing marketing",note:"Evening tour flyer with date, time, key features and a short story about the home.",src:"work/friday.jpg",video:"work/friday.mp4"},
+ {title:"Open House Weekend",cat:"Listing marketing",note:"House-shaped frame that turns each listing photo into a scroll-stopping post.",src:"work/oh-apr.jpg",video:"work/oh-apr.mp4"},
+ {title:"Community Lifestyle",cat:"Listing marketing",note:"Amenities reel that sells the lifestyle, not just the unit.",src:"work/kingspoint.jpg",video:"work/kingspoint.mp4",wide:1}
+];
+let rows=[],filter='All',canEdit=false,db=null,assets=null,editing=null,armed=null;
+const ph=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>`;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still){v.play().catch(()=>{})}else v.pause()}),{threshold:.35}):null;
+const watchVids=()=>{if(vio)document.querySelectorAll('#gallery video').forEach(v=>vio.observe(v))};
+const render=()=>{
+ const all=[...rows,...baked];
+ const cats=CATS.filter(c=>all.some(w=>w.cat===c));
+ if(filter!=='All'&&!cats.includes(filter))filter='All';
+ $('filters').innerHTML=all.length>1&&cats.length>1?['All',...cats].map(c=>`<button type="button" data-f="${esc(c)}" aria-pressed="${c===filter}">${esc(c)}</button>`).join(''):'';
+ if(!all.length){
+  $('gallery').innerHTML=[1,2,3].map(()=>`<figure class="post empty"><div class="img"><div>${ph}Work sample</div></div><figcaption><b>Coming soon</b><small>Landing pages, websites, CRMs, dashboards and social media</small></figcaption></figure>`).join('');
+  $('worknote').textContent=canEdit?'Only you can see the Add work button. Your first work replaces these placeholders.':'Work samples are being added.';
+  return;
+ }
+ $('worknote').textContent='';
+ $('gallery').innerHTML=all.filter(w=>filter==='All'||w.cat===filter).map(w=>`<figure class="post">
+  <div class="img${w.wide?' wide':''}">${w.src?`<button type="button" class="zoom" data-z="${esc(w.src)}"${w.video?` data-v="${esc(w.video)}"`:''} data-t="${esc(w.title)}" aria-label="${w.video?'Play video':'View larger'}: ${esc(w.title)}">${w.video?`<video muted loop playsinline preload="none" poster="${esc(w.src)}" src="${esc(w.video)}" aria-hidden="true"></video><span class="vbadge">▶ Video</span>`:`<img src="${esc(w.src)}" alt="${esc(w.title)}" loading="lazy">`}</button>`:ph}</div>
+  <figcaption><span class="cat">${esc(w.cat)}</span><b>${esc(w.title)}</b>${w.note?`<small>${esc(w.note)}</small>`:''}
+  ${/^https:\/\//.test(w.link||'')?`<a class="vlink" href="${esc(w.link)}" target="_blank" rel="noopener">View project ↗</a>`:''}
+  ${canEdit&&w.db?`<span class="own"><button type="button" data-e="${esc(w.id)}">Edit</button><button type="button" data-d="${esc(w.id)}">Delete</button></span>`:''}
+  </figcaption></figure>`).join('');
+ watchVids();
+};
+render();
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;render()}});
+
+const dlg=$('dlg');
+const openForm=w=>{
+ editing=w||null;$('wf').reset();$('werr').textContent='';
+ $('dlgt').textContent=w?'Edit work':'Add work';
+ if(w){$('wtitle').value=w.title||'';$('wcat').value=w.cat||'Other';$('wnote').value=w.note||'';$('wlink').value=w.link||''}
+ $('wprev').innerHTML=w&&w.src?`<img src="${esc(w.src)}" alt="">`:'';
+ dlg.showModal();$('wtitle').focus();
+};
+$('addw').addEventListener('click',()=>openForm());
+$('lbx').addEventListener('click',()=>$('lb').close());
+$('lb').addEventListener('close',()=>{const v=$('lbv');v.pause();v.removeAttribute('src');v.load()});
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').close()});
+$('wcancel').addEventListener('click',()=>dlg.close());
+$('wimg').addEventListener('change',()=>{const f=$('wimg').files[0];$('wprev').innerHTML='';if(f){const i=new Image();i.alt='';i.src=URL.createObjectURL(f);$('wprev').append(i)}});
+$('gallery').addEventListener('click',async e=>{
+ const z=e.target.closest('[data-z]');
+ if(z){const v=$('lbv'),i=$('lbi'),isV=!!z.dataset.v;i.hidden=isV;v.hidden=!isV;
+  if(isV){v.poster=z.dataset.z;v.src=z.dataset.v;v.setAttribute('aria-label',z.dataset.t);v.muted=true;v.play().catch(()=>{})}else{i.src=z.dataset.z;i.alt=z.dataset.t}
+  $('lbt').textContent=z.dataset.t;$('lb').showModal();return}
+ const ed=e.target.closest('[data-e]'),del=e.target.closest('[data-d]');
+ if(ed)openForm(rows.find(r=>r.id===ed.dataset.e));
+ if(del){
+  const id=del.dataset.d;
+  if(armed!==id){armed=id;del.textContent='Confirm delete';del.classList.add('warn');setTimeout(()=>{if(armed===id){armed=null;render()}},4000);return}
+  armed=null;del.disabled=true;del.textContent='Deleting…';
+  const w=rows.find(r=>r.id===id);
+  try{await db.collection('works').doc(id).delete();if(w&&w.img)assets.delete(w.img).catch(()=>{})}
+  catch(x){del.disabled=false;del.textContent='Delete failed, try again'}
+ }
+});
+const shrink=async f=>{
+ if(!/^image\/(jpeg|png|webp)$/.test(f.type)||!self.createImageBitmap)return f;
+ const bmp=await createImageBitmap(f).catch(()=>null);if(!bmp)return f;
+ const k=Math.min(1,1800/Math.max(bmp.width,bmp.height));
+ if(k===1&&f.size<1.5e6)return f;
+ const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+ c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+ return new Promise(r=>c.toBlob(b=>r(b||f),f.type==='image/png'?'image/png':'image/jpeg',.86));
+};
+$('wf').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const title=$('wtitle').value.trim(),link=$('wlink').value.trim(),f=$('wimg').files[0];
+ if(!title){$('werr').textContent='Add a title.';return}
+ if(link&&!/^https:\/\/\S+$/.test(link)){$('werr').textContent='The link must start with https://';return}
+ if(!editing&&!f){$('werr').textContent='Choose an image of your work.';return}
+ const btn=$('wsave');btn.disabled=true;
+ try{
+  let img=editing?editing.img:'';const old=img;
+  if(f){btn.textContent='Uploading image…';img=(await assets.upload(await shrink(f))).id}
+  btn.textContent='Saving…';
+  const id=editing?editing.id:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  await db.collection('works').doc(id).set({title,cat:$('wcat').value,note:$('wnote').value.trim(),link,img,created:editing?editing.created:Date.now()});
+  if(f&&old&&old!==img)assets.delete(old).catch(()=>{});
+  dlg.close();$('wf').reset();
+ }catch(x){$('werr').textContent=x&&x.code==='quota_exceeded'?'Storage is full. Delete an older work first.':'Could not save. Check your connection and try again.'}
+ btn.disabled=false;btn.textContent='Save';
+});
+(async()=>{
+ const C=window.claude;if(!C||!C.use)return;
+ try{[db,assets]=await Promise.all([C.use('db'),C.use('assets')])}catch(x){return}
+ canEdit=!!(db&&assets);$('addw').hidden=!canEdit;
+ if(!db){render();return}
+ const t=setTimeout(()=>{if(!rows.length&&!baked.length)$('worknote').textContent='Saved work could not be loaded yet.'},10000);
+ db.collection('works').orderBy('created','desc').onSnapshot(sn=>{
+  if(!sn.metadata.fromCache)clearTimeout(t);
+  rows=sn.docs.map(d=>{const x=d.data()||{};return{id:d.id,db:1,title:x.title,cat:x.cat,note:x.note,link:x.link,img:x.img,created:x.created,src:x.img?'/_blob/'+encodeURIComponent(x.img):''}});
+  render();
+ },()=>clearTimeout(t));
+ render();
+})();
+
+const hot=[["Claude Code","claudecode","AI"],["ChatGPT Codex","codex","AI"],["Grok","grok","AI"],["Lovable","lovable","AI"],["Webflow","webflow"],["GoHighLevel",null,"","#1b5cff","HL"],["Claude","claude","AI"],["ChatGPT","openai","AI"],["HubSpot","hubspot"],["Canva",null,"","#00c4cc","C"]];
+const daily=[["Power BI","powerbi"],["Microsoft 365","microsoft"],["Microsoft Teams","teams"],["Google Workspace","gworkspace"],["Meta Business Suite","meta"],["Mailchimp","mailchimp"],["WordPress","wordpress"],["Slack","slack"],["Zoom","zoom"],["Asana","asana"],["Trello","trello"],["QuickBooks","quickbooks"],["Xero","xero"]];
+const tile=([n,f,tag,c,l])=>`<span class="tile">${f?`<img src="logos/${f}.svg" alt="" width="30" height="30" loading="lazy">`:`<i style="background:${c}">${l}</i>`}${n}${tag?`<em>${tag}</em>`:''}</span>`;
+const belt=(id,list)=>{const a=list.map(tile).join('');$(id).innerHTML=a+`<span class="dup" aria-hidden="true">${a}</span>`};
+belt('belt1',hot);belt('belt2',daily);
+
+const tools=[["Marketing & web",["Canva","WordPress","Meta Business Suite","Mailchimp","Constant Contact"]],
+ ["CRM & real estate",["HubSpot CRM","KW Command","Property Finder, Bayut, Dubizzle","Trakheesi (DLD)","Vulcan7, MLS","Dotloop, DocuSign, SkySlope"]],
+ ["AI & web building",["GoHighLevel","Webflow","Lovable","Claude Code","ChatGPT Codex","Grok"]],
+ ["Data & productivity",["Power BI","Microsoft Excel, Word, PowerPoint, Outlook","Google Workspace","Asana, Trello","Slack, Zoom, Microsoft Teams"]],
+ ["Accounting",["AccountEdge","QuickBooks ProAdvisor Levels 1 & 2","Xero"]]];
+$('toolgrid').innerHTML=tools.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
+
+const certs=[["CHRA","Certified Human Resources Associate"],["CB","Certified Bookkeeper"],["SO2","Safety Officer 2"],["QuickBooks","ProAdvisor Levels 1 & 2"],["Xero","Xero Certified"]];
+$('certs').innerHTML=certs.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+const jd=$('jd');
+const openJob=e=>{
+ const b=e.target.closest('[data-j]');if(!b)return;const j=jobs[+b.dataset.j];
+ $('jdl').innerHTML=j.logo?`<img src="${j.logo}" alt="">`:`<b style="color:#b40101">${j.mono}</b>`;
+ $('jdt').textContent=j.co;$('jdm').textContent=j.where+' · '+j.when;$('jdr').textContent=j.role;
+ $('jdp').innerHTML=li(j.pts);jd.showModal();
+};
+$('cos').addEventListener('click',openJob);
+$('jdx').addEventListener('click',()=>jd.close());
+jd.addEventListener('click',e=>{if(e.target===jd)jd.close()});
+
+const links=[...document.querySelectorAll('#links a')];
+const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.hash);if(s)spy.observe(s)});
+
+/* Questionnaire: answers go to Jhef as a pre-filled email */
+(()=>{
+ const f=$('qz'),qs=[...f.querySelectorAll('.qs')],N=qs.length;let i=0;
+ const val=n=>{const c=[...f.querySelectorAll(`[name=${n}]`)];return c[0].type==='checkbox'?c.filter(x=>x.checked).map(x=>x.value):(c.find(x=>x.checked)||{}).value||''};
+ const show=()=>{qs.forEach((q,k)=>q.hidden=k!==i);$('qback').hidden=i===0;$('qnext').textContent=i===N-1?'Send answers':'Next';
+  $('qstep').textContent=i<5?`Question ${i+1} of 5`:'Last step';$('qfill').style.width=((i+1)/N*100)+'%';$('qerr').textContent=''};
+ const ok=()=>{const e=$('qerr');
+  if(i===0&&!val('who'))return e.textContent='Pick the option that fits you best.',0;
+  if(i===1&&!val('need').length)return e.textContent='Choose at least one.',0;
+  if(i===3&&!val('when'))return e.textContent='Pick a timeline.',0;
+  if(i===4&&!val('type'))return e.textContent='Pick the kind of support.',0;
+  if(i===5){if(!$('qname').value.trim())return e.textContent='Please add your name.',0;if(!$('qemail').checkValidity()||!$('qemail').value.trim())return e.textContent='Please add a valid email address.',0}
+  return 1};
+ const focusQ=()=>{const el=qs[i].querySelector('input,textarea');el&&el.focus({preventScroll:true})};
+ $('qback').addEventListener('click',()=>{if(i>0){i--;show();focusQ()}});
+ let ptr=0;f.addEventListener('pointerdown',()=>{ptr=Date.now()});
+ f.addEventListener('change',e=>{if(e.target.type==='radio'&&Date.now()-ptr<1500&&i<N-1&&ok()){setTimeout(()=>{i++;show();focusQ()},180)}});
+ f.addEventListener('submit',e=>{e.preventDefault();$('qnext').click()});
+ $('qnext').addEventListener('click',()=>{
+  if(!ok())return;
+  if(i<N-1){i++;show();focusQ();return}
+  const a={who:val('who'),need:val('need'),pain:$('qpain').value.trim(),when:val('when'),type:val('type'),name:$('qname').value.trim(),email:$('qemail').value.trim()};
+  {
+   const body=`Hi Jhef,\n\nHere are my answers:\n\n1. About me: ${a.who}\n2. I need help with: ${a.need.join(', ')}\n3. What's slowing me down: ${a.pain||'-'}\n4. Timeline: ${a.when}\n5. Support type: ${a.type}\n\n${a.name}\n${a.email}`;
+   $('qcopy').onclick=async()=>{try{await navigator.clipboard.writeText(body);$('qcopied').textContent='Answers copied. Paste them into an email to villagomezjhefs@gmail.com.'}catch(x){$('qcopied').textContent='Could not copy automatically. Please email villagomezjhefs@gmail.com.'}};
+   location.href='mailto:villagomezjhefs@gmail.com?subject='+encodeURIComponent('New enquiry from '+a.name)+'&body='+encodeURIComponent(body);
+   $('qdonep').textContent='Your email app should open with your answers filled in. Just press send, and I\'ll get back to you within 24 hours.'}
+  qs.forEach(q=>q.hidden=true);$('qnav').hidden=true;$('qerr').textContent='';$('qdone').hidden=false;
+  $('qstep').textContent='Done';$('qfill').style.width='100%';$('qdone').querySelector('h3').focus?.();
+ });
+ show();
+})();
+/* Booking: paste links here when ready; empty = placeholder */
+const BOOK_URL='';
+const hasLinks=BOOK_URL;
+if(BOOK_URL)document.querySelectorAll('[data-book]').forEach(a=>{a.href=BOOK_URL;a.target='_blank';a.rel='noopener'});
+if(hasLinks)$('booksoon').remove();
+document.addEventListener('click',e=>{const a=e.target.closest('#bookbtn:not([target])');if(!a)return;e.preventDefault();
+ $('booknote').textContent='Online booking opens soon. In the meantime, email me and I\'ll reply with available times.'});
+$('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText('villagomezjhefs@gmail.com');$('copied').textContent='Email address copied.'}
+ catch(e){$('copied').textContent='villagomezjhefs@gmail.com'}
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
