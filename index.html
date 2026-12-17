@@ -281,6 +281,7 @@ dialog::backdrop{background:rgba(7,15,38,.6)}
 .qnav #qnext{margin-left:auto}
 .qerr{color:light-dark(#b42318,#ff9b8f);font-weight:600;margin:14px 0 0;min-height:0}
 .qerr:empty{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .seg{display:inline-flex;padding:4px;margin-bottom:14px;border-radius:999px;background:color-mix(in srgb,var(--acc) 8%,var(--bg));border:1.5px solid var(--line)}
 .seg label{position:relative;cursor:pointer}
 .seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
@@ -515,7 +516,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
    <div class="opts" id="qbf" aria-label="Fixed project budget" hidden><label><input type="radio" name="budf" value="Under $250"><span>Under $250</span></label><label><input type="radio" name="budf" value="$250 to $500"><span>$250 to $500</span></label><label><input type="radio" name="budf" value="$500 to $1,000"><span>$500 to $1,000</span></label><label><input type="radio" name="budf" value="$1,000 to $2,500"><span>$1,000 to $2,500</span></label><label><input type="radio" name="budf" value="Over $2,500"><span>Over $2,500</span></label><label><input type="radio" name="budf" value="Not sure yet"><span>Not sure yet</span></label></div>
    <div class="opts" id="qbh" aria-label="Hourly budget" hidden><label><input type="radio" name="budh" value="$5 to $10"><span>$5 to $10</span></label><label><input type="radio" name="budh" value="$10 to $15"><span>$10 to $15</span></label><label><input type="radio" name="budh" value="$15 to $25"><span>$15 to $25</span></label><label><input type="radio" name="budh" value="$25 to $40"><span>$25 to $40</span></label><label><input type="radio" name="budh" value="Over $40"><span>Over $40</span></label><label><input type="radio" name="budh" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
   <fieldset class="qs" data-q="6" hidden><legend>Where should I send my reply?</legend>
-   <div class="qf"><label>Your name<input id="qname" name="name" autocomplete="name" maxlength="120" required></label><label>Email<input id="qemail" name="email" type="email" autocomplete="email" maxlength="200" required></label></div></fieldset>
+   <div class="qf"><label>Your name<input id="qname" name="name" autocomplete="name" maxlength="120" required></label><label>Email<input id="qemail" name="email" type="email" autocomplete="email" maxlength="200" required></label></div>
+   <div class="hp" aria-hidden="true"><label>Leave this empty<input id="qhp" name="company_site" tabindex="-1" autocomplete="off"></label></div></fieldset>
   <div class="qdone" id="qdone" hidden><h3 tabindex="-1">Thank you!</h3><p id="qdonep"></p><div class="qdb"><a class="btn fill" href="#book" data-book>Book a meeting</a><button type="button" class="btn" id="qcopy">Copy my answers</button></div><p class="qsmall" id="qcopied" role="status">No email app? Copy your answers and send them to villagomezjhefs@gmail.com.</p></div>
   <p class="qerr" id="qerr" role="alert"></p>
   <div class="qnav" id="qnav"><button type="button" class="btn" id="qback" hidden>Back</button><button type="button" class="btn fill" id="qnext">Next</button></div>
@@ -755,7 +757,8 @@ const links=[...document.querySelectorAll('#links a')];
 const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>{const s=document.querySelector(a.hash);if(s)spy.observe(s)});
 
-/* Questionnaire: answers go to Jhef as a pre-filled email */
+/* Questionnaire: answers go to Jhef's Google Sheet (SHEET_URL = Apps Script web app URL); without it, a pre-filled email */
+const SHEET_URL='';
 (()=>{
  const f=$('qz'),qs=[...f.querySelectorAll('.qs')],N=qs.length;let i=0;
  const val=n=>{const c=[...f.querySelectorAll(`[name=${n}]`)];return c[0].type==='checkbox'?c.filter(x=>x.checked).map(x=>x.value):(c.find(x=>x.checked)||{}).value||''};
@@ -793,10 +796,18 @@ links.forEach(a=>{const s=document.querySelector(a.hash);if(s)spy.observe(s)});
   {
    const body=`Hi Jhef,\n\nHere are my answers:\n\n1. About me: ${a.who}\n2. I need help with: ${a.need.join(', ')}\n3. What's slowing me down: ${a.pain}\n4. Timeline: ${a.when}\n5. Support type: ${a.type}\n6. Budget: ${a.budget}\n\n${a.name}\n${a.email}`;
    $('qcopy').onclick=async()=>{try{await navigator.clipboard.writeText(body);$('qcopied').textContent='Answers copied. Paste them into an email to villagomezjhefs@gmail.com.'}catch(x){$('qcopied').textContent='Could not copy automatically. Please email villagomezjhefs@gmail.com.'}};
-   location.href='mailto:villagomezjhefs@gmail.com?subject='+encodeURIComponent('New enquiry from '+a.name)+'&body='+encodeURIComponent(body);
-   $('qdonep').textContent='Your email app should open with your answers filled in. Just press send, and I\'ll get back to you within 24 hours.'}
-  qs.forEach(q=>q.hidden=true);$('qnav').hidden=true;$('qerr').textContent='';$('qdone').hidden=false;
-  $('qstep').textContent='Done';$('qfill').style.width='100%';$('qdone').querySelector('h3').focus?.();
+   const finish=(msg,saved)=>{$('qdonep').textContent=msg;$('qcopy').hidden=$('qcopied').hidden=!!saved;
+    qs.forEach(q=>q.hidden=true);$('qnav').hidden=true;$('qerr').textContent='';$('qdone').hidden=false;
+    $('qstep').textContent='Done';$('qfill').style.width='100%';$('qdone').querySelector('h3').focus?.()};
+   const ok='Your answers are in. I\'ll review them and get back to you within 24 hours.';
+   const mail=()=>{location.href='mailto:villagomezjhefs@gmail.com?subject='+encodeURIComponent('New enquiry from '+a.name)+'&body='+encodeURIComponent(body);
+    finish('Your email app should open with your answers filled in. Just press send, and I\'ll get back to you within 24 hours.')};
+   if($('qhp').value)return finish(ok,1);
+   if(!SHEET_URL)return mail();
+   const nb=$('qnext');nb.disabled=true;nb.textContent='Sending…';
+   fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...a,need:a.need.join(', ')})})
+    .then(()=>finish(ok,1),mail).finally(()=>{nb.disabled=false;nb.textContent='Send answers'});
+  }
  });
  show();
 })();

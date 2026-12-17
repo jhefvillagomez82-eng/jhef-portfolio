@@ -1,0 +1,73 @@
+/**
+ * Website enquiries -> Google Sheet
+ *
+ * Paste this into the sheet's Extensions > Apps Script, then
+ * Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
+ * Each quiz answer from the website becomes one row in the "Enquiries" tab.
+ */
+
+const SHEET_NAME = 'Enquiries';
+const EMAIL_ME = true; // set to false to stop the email alert for each new enquiry
+
+const COLUMNS = [
+  ['Submitted', null],
+  ['Name', 'name'],
+  ['Email', 'email'],
+  ['Who they are', 'who'],
+  ['Needs help with', 'need'],
+  ["What's slowing them down", 'pain'],
+  ['Timeline', 'when'],
+  ['Support type', 'type'],
+  ['Budget', 'budget'],
+];
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(COLUMNS.map(c => c[0]));
+      sheet.getRange(1, 1, 1, COLUMNS.length).setFontWeight('bold');
+      sheet.setFrozenRows(1);
+    }
+
+    const row = COLUMNS.map(([, key]) => (key ? clean(data[key]) : new Date()));
+    sheet.appendRow(row);
+
+    if (EMAIL_ME) {
+      const lines = COLUMNS.slice(1).map(([label], i) => label + ': ' + row[i + 1]);
+      MailApp.sendEmail({
+        to: Session.getEffectiveUser().getEmail(),
+        subject: 'New website enquiry from ' + (row[1] || 'someone'),
+        body: lines.join('\n') + '\n\nOpen the sheet: ' + ss.getUrl(),
+        replyTo: isEmail(row[2]) ? row[2] : undefined,
+      });
+    }
+    return ContentService.createTextOutput('ok');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Plain text only, capped in length; a leading = + - @ is escaped so nothing runs as a formula.
+function clean(v) {
+  const s = String(v == null ? '' : v).slice(0, 2000);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+function isEmail(s) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s));
+}
+
+// Optional: run this once from the editor to check the sheet and email work.
+function testRow() {
+  doPost({ postData: { contents: JSON.stringify({
+    name: 'Test enquiry', email: 'test@example.com', who: 'Brokerage',
+    need: 'Listings and portals', pain: 'Just testing', when: 'Just exploring',
+    type: 'Part-time, ongoing', budget: '$10 to $15 per hour',
+  }) } });
+}
