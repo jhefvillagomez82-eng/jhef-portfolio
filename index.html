@@ -281,6 +281,13 @@ dialog::backdrop{background:rgba(7,15,38,.6)}
 .qnav #qnext{margin-left:auto}
 .qerr{color:light-dark(#b42318,#ff9b8f);font-weight:600;margin:14px 0 0;min-height:0}
 .qerr:empty{display:none}
+.seg{display:inline-flex;padding:4px;margin-bottom:14px;border-radius:999px;background:color-mix(in srgb,var(--acc) 8%,var(--bg));border:1.5px solid var(--line)}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:block;min-width:110px;text-align:center;padding:10px 20px;border-radius:999px;font-weight:700;color:var(--soft);transition:background .15s,color .15s}
+.seg input:checked+span{background:var(--acc);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.opts[hidden],.seg[hidden]{display:none}
 .qother{margin-top:12px;display:grid;gap:6px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 6%,var(--card));animation:qpop .22s ease-out}
 .qother label{font-weight:600;font-size:15px}
 .qother input{width:100%;font:16px/1.5 "Red Hat Text",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px}
@@ -487,9 +494,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 </div></section>
 
 <section class="band" id="quiz"><div class="wrap">
- <div class="head"><h2>What do you need help with?</h2><p>Answer 5 quick questions. It takes about a minute, and your answers come straight to my inbox so I can reply with how I'd help.</p></div>
+ <div class="head"><h2>What do you need help with?</h2><p>Answer 6 quick questions. It takes about a minute, and your answers come straight to my inbox so I can reply with how I'd help.</p></div>
  <form class="qz" id="qz" novalidate>
-  <div class="qtop"><span id="qstep">Question 1 of 5</span><div class="qbar"><i id="qfill"></i></div></div>
+  <div class="qtop"><span id="qstep">Question 1 of 6</span><div class="qbar"><i id="qfill"></i></div></div>
   <fieldset class="qs" data-q="0"><legend>What best describes you?</legend>
    <div class="opts"><label><input type="radio" name="who" value="Real estate agent or team"><span>Real estate agent or team</span></label><label><input type="radio" name="who" value="Brokerage"><span>Brokerage</span></label><label><input type="radio" name="who" value="Developer"><span>Developer</span></label><label><input type="radio" name="who" value="Other business"><span>Other business</span></label></div>
    <div class="qother" id="qwhoo" hidden><label for="qwho2">What kind of business?</label><input id="qwho2" name="who_other" maxlength="120" autocomplete="organization-title" placeholder="For example: property management, interior design"></div></fieldset>
@@ -501,8 +508,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   <fieldset class="qs" data-q="3" hidden><legend>How soon do you need help?</legend>
    <div class="opts"><label><input type="radio" name="when" value="As soon as possible"><span>As soon as possible</span></label><label><input type="radio" name="when" value="Within a month"><span>Within a month</span></label><label><input type="radio" name="when" value="Just exploring"><span>Just exploring</span></label></div></fieldset>
   <fieldset class="qs" data-q="4" hidden><legend>What kind of support are you looking for?</legend>
-   <div class="opts"><label><input type="radio" name="type" value="One-off project"><span>One-off project</span></label><label><input type="radio" name="type" value="Part-time, ongoing"><span>Part-time, ongoing</span></label><label><input type="radio" name="type" value="Full-time"><span>Full-time</span></label></div></fieldset>
-  <fieldset class="qs" data-q="5" hidden><legend>Where should I send my reply?</legend>
+   <div class="opts"><label><input type="radio" name="type" value="Project or gig"><span>Project or gig (one-off)</span></label><label><input type="radio" name="type" value="Part-time, ongoing"><span>Part-time, ongoing</span></label><label><input type="radio" name="type" value="Full-time"><span>Full-time</span></label></div></fieldset>
+  <fieldset class="qs" data-q="5" hidden><legend>What's your budget? <small id="qbsub">In US dollars. Choose monthly or hourly.</small></legend>
+   <div class="seg" id="qseg" role="radiogroup" aria-label="Budget type"><label><input type="radio" name="basis" value="Monthly" checked><span>Monthly</span></label><label><input type="radio" name="basis" value="Hourly"><span>Hourly</span></label></div>
+   <div class="opts" id="qbm" aria-label="Monthly budget"><label><input type="radio" name="budm" value="Under $500"><span>Under $500</span></label><label><input type="radio" name="budm" value="$500 to $1,000"><span>$500 to $1,000</span></label><label><input type="radio" name="budm" value="$1,000 to $2,000"><span>$1,000 to $2,000</span></label><label><input type="radio" name="budm" value="$2,000 to $3,500"><span>$2,000 to $3,500</span></label><label><input type="radio" name="budm" value="Over $3,500"><span>Over $3,500</span></label><label><input type="radio" name="budm" value="Not sure yet"><span>Not sure yet</span></label></div>
+   <div class="opts" id="qbf" aria-label="Fixed project budget" hidden><label><input type="radio" name="budf" value="Under $250"><span>Under $250</span></label><label><input type="radio" name="budf" value="$250 to $500"><span>$250 to $500</span></label><label><input type="radio" name="budf" value="$500 to $1,000"><span>$500 to $1,000</span></label><label><input type="radio" name="budf" value="$1,000 to $2,500"><span>$1,000 to $2,500</span></label><label><input type="radio" name="budf" value="Over $2,500"><span>Over $2,500</span></label><label><input type="radio" name="budf" value="Not sure yet"><span>Not sure yet</span></label></div>
+   <div class="opts" id="qbh" aria-label="Hourly budget" hidden><label><input type="radio" name="budh" value="Under $10"><span>Under $10</span></label><label><input type="radio" name="budh" value="$10 to $15"><span>$10 to $15</span></label><label><input type="radio" name="budh" value="$15 to $25"><span>$15 to $25</span></label><label><input type="radio" name="budh" value="$25 to $40"><span>$25 to $40</span></label><label><input type="radio" name="budh" value="Over $40"><span>Over $40</span></label><label><input type="radio" name="budh" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+  <fieldset class="qs" data-q="6" hidden><legend>Where should I send my reply?</legend>
    <div class="qf"><label>Your name<input id="qname" name="name" autocomplete="name" maxlength="120" required></label><label>Email<input id="qemail" name="email" type="email" autocomplete="email" maxlength="200" required></label></div></fieldset>
   <div class="qdone" id="qdone" hidden><h3 tabindex="-1">Thank you!</h3><p id="qdonep"></p><div class="qdb"><a class="btn fill" href="#book" data-book>Book a meeting</a><button type="button" class="btn" id="qcopy">Copy my answers</button></div><p class="qsmall" id="qcopied" role="status">No email app? Copy your answers and send them to villagomezjhefs@gmail.com.</p></div>
   <p class="qerr" id="qerr" role="alert"></p>
@@ -515,8 +527,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
  <p class="sub">Need help with listings, marketing, CRM or operations, or a landing page or dashboard built? Tell me what you're working on and I'll get back to you.</p>
  <div class="book" id="book">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg>
-  <div class="bt"><h3>Book a meeting <span class="soon" id="booksoon">Coming soon</span></h3><p>Pick a time for a free 15-minute discovery call, or answer 5 quick questions so I can see what you need.</p></div>
-  <div class="bb"><a class="btn light" href="#book" data-book id="bookbtn">Book a meeting</a><a class="btn" href="#quiz">Answer 5 questions</a></div>
+  <div class="bt"><h3>Book a meeting <span class="soon" id="booksoon">Coming soon</span></h3><p>Pick a time for a free 15-minute discovery call, or answer 6 quick questions so I can see what you need.</p></div>
+  <div class="bb"><a class="btn light" href="#book" data-book id="bookbtn">Book a meeting</a><a class="btn" href="#quiz">Answer 6 questions</a></div>
   <p class="bnote" id="booknote" role="status"></p>
  </div>
  <div class="book mail">
@@ -748,7 +760,7 @@ links.forEach(a=>{const s=document.querySelector(a.hash);if(s)spy.observe(s)});
  const f=$('qz'),qs=[...f.querySelectorAll('.qs')],N=qs.length;let i=0;
  const val=n=>{const c=[...f.querySelectorAll(`[name=${n}]`)];return c[0].type==='checkbox'?c.filter(x=>x.checked).map(x=>x.value):(c.find(x=>x.checked)||{}).value||''};
  const show=()=>{qs.forEach((q,k)=>q.hidden=k!==i);$('qback').hidden=i===0;$('qnext').textContent=i===N-1?'Send answers':'Next';
-  $('qstep').textContent=i<5?`Question ${i+1} of 5`:'Last step';$('qfill').style.width=((i+1)/N*100)+'%';$('qerr').textContent=''};
+  $('qstep').textContent=i<N-1?`Question ${i+1} of ${N-1}`:'Last step';$('qfill').style.width=((i+1)/N*100)+'%';$('qerr').textContent=''};
  const ok=()=>{const e=$('qerr');
   if(i===0&&!val('who'))return e.textContent='Pick the option that fits you best.',0;
   if(i===0&&val('who')==='Other business'&&!$('qwho2').value.trim())return e.textContent='Tell me what kind of business you have.',$('qwho2').focus(),0;
@@ -757,24 +769,29 @@ links.forEach(a=>{const s=document.querySelector(a.hash);if(s)spy.observe(s)});
   if(i===2&&$('qpain').value.trim().length<3)return e.textContent='Please share what\'s slowing you down, even in a few words.',$('qpain').focus(),0;
   if(i===3&&!val('when'))return e.textContent='Pick a timeline.',0;
   if(i===4&&!val('type'))return e.textContent='Pick the kind of support.',0;
-  if(i===5){if(!$('qname').value.trim())return e.textContent='Please add your name.',0;if(!$('qemail').checkValidity()||!$('qemail').value.trim())return e.textContent='Please add a valid email address.',0}
+  if(i===5&&!bud())return e.textContent='Pick a budget range, or choose Not sure yet.',0;
+  if(i===6){if(!$('qname').value.trim())return e.textContent='Please add your name.',0;if(!$('qemail').checkValidity()||!$('qemail').value.trim())return e.textContent='Please add a valid email address.',0}
   return 1};
  const focusQ=()=>{const el=qs[i].querySelector('input,textarea');el&&el.focus({preventScroll:true})};
  $('qback').addEventListener('click',()=>{if(i>0){i--;show();focusQ()}});
  let ptr=0;f.addEventListener('pointerdown',()=>{ptr=Date.now()});
+ const proj=()=>val('type')==='Project or gig',hourly=()=>val('basis')==='Hourly',bud=()=>val(proj()?'budf':hourly()?'budh':'budm');
+ const budView=()=>{const P=proj(),H=hourly();$('qseg').hidden=P;$('qbf').hidden=!P;$('qbm').hidden=P||H;$('qbh').hidden=P||!H;
+  $('qbsub').textContent=P?'In US dollars, a fixed price for the whole project.':'In US dollars. Choose monthly or hourly.'};
  const others=()=>{const w=val('who')==='Other business',n=val('need').includes('Other');
   if($('qwhoo').hidden===w){$('qwhoo').hidden=!w;if(w)$('qwho2').focus()}
   if($('qneedo').hidden===n){$('qneedo').hidden=!n;if(n)$('qneed2').focus()}};
- f.addEventListener('change',e=>{if(e.target.name==='who'||e.target.name==='need'){others();if(e.target.value==='Other business')return}
+ f.addEventListener('change',e=>{if(e.target.name==='type')budView();if(e.target.name==='basis'){budView();return}
+  if(e.target.name==='who'||e.target.name==='need'){others();if(e.target.value==='Other business')return}
   if(e.target.type==='radio'&&Date.now()-ptr<1500&&i<N-1&&ok()){setTimeout(()=>{i++;show();focusQ()},180)}});
  f.addEventListener('submit',e=>{e.preventDefault();$('qnext').click()});
  $('qnext').addEventListener('click',()=>{
   if(!ok())return;
   if(i<N-1){i++;show();focusQ();return}
   const W=val('who'),Nd=val('need');
-  const a={who:W==='Other business'?'Other business: '+$('qwho2').value.trim():W,need:Nd.map(x=>x==='Other'?'Other: '+$('qneed2').value.trim():x),pain:$('qpain').value.trim(),when:val('when'),type:val('type'),name:$('qname').value.trim(),email:$('qemail').value.trim()};
+  const a={who:W==='Other business'?'Other business: '+$('qwho2').value.trim():W,need:Nd.map(x=>x==='Other'?'Other: '+$('qneed2').value.trim():x),pain:$('qpain').value.trim(),when:val('when'),type:val('type'),budget:proj()?(bud()==='Not sure yet'?'Not sure yet (fixed project price)':bud()+' fixed, for the project'):bud()==='Not sure yet'?'Not sure yet ('+val('basis').toLowerCase()+')':bud()+(hourly()?' per hour':' per month'),name:$('qname').value.trim(),email:$('qemail').value.trim()};
   {
-   const body=`Hi Jhef,\n\nHere are my answers:\n\n1. About me: ${a.who}\n2. I need help with: ${a.need.join(', ')}\n3. What's slowing me down: ${a.pain}\n4. Timeline: ${a.when}\n5. Support type: ${a.type}\n\n${a.name}\n${a.email}`;
+   const body=`Hi Jhef,\n\nHere are my answers:\n\n1. About me: ${a.who}\n2. I need help with: ${a.need.join(', ')}\n3. What's slowing me down: ${a.pain}\n4. Timeline: ${a.when}\n5. Support type: ${a.type}\n6. Budget: ${a.budget}\n\n${a.name}\n${a.email}`;
    $('qcopy').onclick=async()=>{try{await navigator.clipboard.writeText(body);$('qcopied').textContent='Answers copied. Paste them into an email to villagomezjhefs@gmail.com.'}catch(x){$('qcopied').textContent='Could not copy automatically. Please email villagomezjhefs@gmail.com.'}};
    location.href='mailto:villagomezjhefs@gmail.com?subject='+encodeURIComponent('New enquiry from '+a.name)+'&body='+encodeURIComponent(body);
    $('qdonep').textContent='Your email app should open with your answers filled in. Just press send, and I\'ll get back to you within 24 hours.'}
