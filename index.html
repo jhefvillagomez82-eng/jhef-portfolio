@@ -758,7 +758,7 @@ const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)link
 links.forEach(a=>{const s=document.querySelector(a.hash);if(s)spy.observe(s)});
 
 /* Questionnaire: answers go to Jhef's Google Sheet (SHEET_URL = Apps Script web app URL); without it, a pre-filled email */
-const SHEET_URL='';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbx8GUIfDyr6URgXpXZnhHQN_qhQIeG7nmbpv9FDgjTQdzjxzLP7GQW4h_HZOcrigk8Htg/exec';
 (()=>{
  const f=$('qz'),qs=[...f.querySelectorAll('.qs')],N=qs.length;let i=0;
  const val=n=>{const c=[...f.querySelectorAll(`[name=${n}]`)];return c[0].type==='checkbox'?c.filter(x=>x.checked).map(x=>x.value):(c.find(x=>x.checked)||{}).value||''};
