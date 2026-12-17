@@ -805,8 +805,8 @@ const SHEET_URL='https://script.google.com/macros/s/AKfycbx8GUIfDyr6URgXpXZnhHQN
    if($('qhp').value)return finish(ok,1);
    if(!SHEET_URL)return mail();
    const nb=$('qnext');nb.disabled=true;nb.textContent='Sending…';
-   fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...a,need:a.need.join(', ')})})
-    .then(()=>finish(ok,1),mail).finally(()=>{nb.disabled=false;nb.textContent='Send answers'});
+   fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...a,need:a.need.join(', ')})})
+    .then(r=>r.text()).then(t=>t.trim()==='ok'?finish(ok,1):mail(),mail).finally(()=>{nb.disabled=false;nb.textContent='Send answers'});
   }
  });
  show();
