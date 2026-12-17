@@ -281,6 +281,12 @@ dialog::backdrop{background:rgba(7,15,38,.6)}
 .qnav #qnext{margin-left:auto}
 .qerr{color:light-dark(#b42318,#ff9b8f);font-weight:600;margin:14px 0 0;min-height:0}
 .qerr:empty{display:none}
+.qother{margin-top:12px;display:grid;gap:6px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 6%,var(--card));animation:qpop .22s ease-out}
+.qother label{font-weight:600;font-size:15px}
+.qother input{width:100%;font:16px/1.5 "Red Hat Text",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px}
+.qother input:focus{outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent);border-color:var(--acc)}
+@keyframes qpop{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){.qother{animation:none}}
 .qdone{text-align:center;padding:12px 0}
 .qdb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .qsmall{font-size:14px;color:var(--soft);margin-top:14px}
@@ -485,11 +491,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
  <form class="qz" id="qz" novalidate>
   <div class="qtop"><span id="qstep">Question 1 of 5</span><div class="qbar"><i id="qfill"></i></div></div>
   <fieldset class="qs" data-q="0"><legend>What best describes you?</legend>
-   <div class="opts"><label><input type="radio" name="who" value="Real estate agent or team"><span>Real estate agent or team</span></label><label><input type="radio" name="who" value="Brokerage"><span>Brokerage</span></label><label><input type="radio" name="who" value="Developer"><span>Developer</span></label><label><input type="radio" name="who" value="Other business"><span>Other business</span></label></div></fieldset>
+   <div class="opts"><label><input type="radio" name="who" value="Real estate agent or team"><span>Real estate agent or team</span></label><label><input type="radio" name="who" value="Brokerage"><span>Brokerage</span></label><label><input type="radio" name="who" value="Developer"><span>Developer</span></label><label><input type="radio" name="who" value="Other business"><span>Other business</span></label></div>
+   <div class="qother" id="qwhoo" hidden><label for="qwho2">What kind of business?</label><input id="qwho2" name="who_other" maxlength="120" autocomplete="organization-title" placeholder="For example: property management, interior design"></div></fieldset>
   <fieldset class="qs" data-q="1" hidden><legend>What do you need help with? <small>Choose all that apply</small></legend>
-   <div class="opts"><label><input type="checkbox" name="need" value="Listings and portals"><span>Listings and portals</span></label><label><input type="checkbox" name="need" value="Social media and marketing"><span>Social media and marketing</span></label><label><input type="checkbox" name="need" value="CRM setup or cleanup"><span>CRM setup or cleanup</span></label><label><input type="checkbox" name="need" value="Landing page or website"><span>Landing page or website</span></label><label><input type="checkbox" name="need" value="Dashboards and reporting"><span>Dashboards and reporting</span></label><label><input type="checkbox" name="need" value="Recruitment and admin"><span>Recruitment and admin</span></label></div></fieldset>
+   <div class="opts"><label><input type="checkbox" name="need" value="Listings and portals"><span>Listings and portals</span></label><label><input type="checkbox" name="need" value="Social media and marketing"><span>Social media and marketing</span></label><label><input type="checkbox" name="need" value="CRM setup or cleanup"><span>CRM setup or cleanup</span></label><label><input type="checkbox" name="need" value="Landing page or website"><span>Landing page or website</span></label><label><input type="checkbox" name="need" value="Dashboards and reporting"><span>Dashboards and reporting</span></label><label><input type="checkbox" name="need" value="Recruitment and admin"><span>Recruitment and admin</span></label><label><input type="checkbox" name="need" value="Other"><span>Other</span></label></div>
+   <div class="qother" id="qneedo" hidden><label for="qneed2">What else do you need help with?</label><input id="qneed2" name="need_other" maxlength="160" placeholder="For example: transaction coordination, email newsletters"></div></fieldset>
   <fieldset class="qs" data-q="2" hidden><legend><label for="qpain">What's slowing you down most right now?</label></legend>
-   <textarea id="qpain" name="pain" rows="4" maxlength="1000" placeholder="For example: listings take too long to go live, or leads get lost in the CRM"></textarea></fieldset>
+   <textarea id="qpain" name="pain" required rows="4" maxlength="1000" placeholder="For example: listings take too long to go live, or leads get lost in the CRM"></textarea></fieldset>
   <fieldset class="qs" data-q="3" hidden><legend>How soon do you need help?</legend>
    <div class="opts"><label><input type="radio" name="when" value="As soon as possible"><span>As soon as possible</span></label><label><input type="radio" name="when" value="Within a month"><span>Within a month</span></label><label><input type="radio" name="when" value="Just exploring"><span>Just exploring</span></label></div></fieldset>
   <fieldset class="qs" data-q="4" hidden><legend>What kind of support are you looking for?</legend>
@@ -743,7 +751,10 @@ links.forEach(a=>{const s=document.querySelector(a.hash);if(s)spy.observe(s)});
   $('qstep').textContent=i<5?`Question ${i+1} of 5`:'Last step';$('qfill').style.width=((i+1)/N*100)+'%';$('qerr').textContent=''};
  const ok=()=>{const e=$('qerr');
   if(i===0&&!val('who'))return e.textContent='Pick the option that fits you best.',0;
+  if(i===0&&val('who')==='Other business'&&!$('qwho2').value.trim())return e.textContent='Tell me what kind of business you have.',$('qwho2').focus(),0;
   if(i===1&&!val('need').length)return e.textContent='Choose at least one.',0;
+  if(i===1&&val('need').includes('Other')&&!$('qneed2').value.trim())return e.textContent='Tell me what else you need help with.',$('qneed2').focus(),0;
+  if(i===2&&$('qpain').value.trim().length<3)return e.textContent='Please share what\'s slowing you down, even in a few words.',$('qpain').focus(),0;
   if(i===3&&!val('when'))return e.textContent='Pick a timeline.',0;
   if(i===4&&!val('type'))return e.textContent='Pick the kind of support.',0;
   if(i===5){if(!$('qname').value.trim())return e.textContent='Please add your name.',0;if(!$('qemail').checkValidity()||!$('qemail').value.trim())return e.textContent='Please add a valid email address.',0}
@@ -751,14 +762,19 @@ links.forEach(a=>{const s=document.querySelector(a.hash);if(s)spy.observe(s)});
  const focusQ=()=>{const el=qs[i].querySelector('input,textarea');el&&el.focus({preventScroll:true})};
  $('qback').addEventListener('click',()=>{if(i>0){i--;show();focusQ()}});
  let ptr=0;f.addEventListener('pointerdown',()=>{ptr=Date.now()});
- f.addEventListener('change',e=>{if(e.target.type==='radio'&&Date.now()-ptr<1500&&i<N-1&&ok()){setTimeout(()=>{i++;show();focusQ()},180)}});
+ const others=()=>{const w=val('who')==='Other business',n=val('need').includes('Other');
+  if($('qwhoo').hidden===w){$('qwhoo').hidden=!w;if(w)$('qwho2').focus()}
+  if($('qneedo').hidden===n){$('qneedo').hidden=!n;if(n)$('qneed2').focus()}};
+ f.addEventListener('change',e=>{if(e.target.name==='who'||e.target.name==='need'){others();if(e.target.value==='Other business')return}
+  if(e.target.type==='radio'&&Date.now()-ptr<1500&&i<N-1&&ok()){setTimeout(()=>{i++;show();focusQ()},180)}});
  f.addEventListener('submit',e=>{e.preventDefault();$('qnext').click()});
  $('qnext').addEventListener('click',()=>{
   if(!ok())return;
   if(i<N-1){i++;show();focusQ();return}
-  const a={who:val('who'),need:val('need'),pain:$('qpain').value.trim(),when:val('when'),type:val('type'),name:$('qname').value.trim(),email:$('qemail').value.trim()};
+  const W=val('who'),Nd=val('need');
+  const a={who:W==='Other business'?'Other business: '+$('qwho2').value.trim():W,need:Nd.map(x=>x==='Other'?'Other: '+$('qneed2').value.trim():x),pain:$('qpain').value.trim(),when:val('when'),type:val('type'),name:$('qname').value.trim(),email:$('qemail').value.trim()};
   {
-   const body=`Hi Jhef,\n\nHere are my answers:\n\n1. About me: ${a.who}\n2. I need help with: ${a.need.join(', ')}\n3. What's slowing me down: ${a.pain||'-'}\n4. Timeline: ${a.when}\n5. Support type: ${a.type}\n\n${a.name}\n${a.email}`;
+   const body=`Hi Jhef,\n\nHere are my answers:\n\n1. About me: ${a.who}\n2. I need help with: ${a.need.join(', ')}\n3. What's slowing me down: ${a.pain}\n4. Timeline: ${a.when}\n5. Support type: ${a.type}\n\n${a.name}\n${a.email}`;
    $('qcopy').onclick=async()=>{try{await navigator.clipboard.writeText(body);$('qcopied').textContent='Answers copied. Paste them into an email to villagomezjhefs@gmail.com.'}catch(x){$('qcopied').textContent='Could not copy automatically. Please email villagomezjhefs@gmail.com.'}};
    location.href='mailto:villagomezjhefs@gmail.com?subject='+encodeURIComponent('New enquiry from '+a.name)+'&body='+encodeURIComponent(body);
    $('qdonep').textContent='Your email app should open with your answers filled in. Just press send, and I\'ll get back to you within 24 hours.'}
