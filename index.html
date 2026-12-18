@@ -766,7 +766,7 @@ $('wf').addEventListener('submit',async e=>{
 })();
 
 const hot=[["Claude Code","claudecode","AI"],["ChatGPT Codex","codex","AI"],["Grok","grok","AI"],["Lovable","lovable","AI"],["Webflow","webflow"],["GoHighLevel",null,"","#1b5cff","HL"],["Claude","claude","AI"],["ChatGPT","openai","AI"],["HubSpot","hubspot"],["Canva",null,"","#00c4cc","C"]];
-const daily=[["BoldTrail",null,"","#14325c","BT"],["Lone Wolf",null,"","#3d4a5c","LW"],["kvCORE",null,"","#1f6f8b","kv"],["Dotloop",null,"","#2a7de1","dl"],["Power BI","powerbi"],["Microsoft 365","microsoft"],["Microsoft Teams","teams"],["Google Workspace","gworkspace"],["Meta Business Suite","meta"],["Mailchimp","mailchimp"],["WordPress","wordpress"],["Slack","slack"],["Zoom","zoom"],["Asana","asana"],["Trello","trello"],["QuickBooks","quickbooks"],["Xero","xero"]];
+const daily=[["BoldTrail",null,"","#14325c","BT"],["Lone Wolf",null,"","#3d4a5c","LW"],["kvCORE",null,"","#1f6f8b","kv"],["Dotloop",null,"","#2a7de1","dl"],["DocuSign",null,"","#4b2bb3","DS"],["Power BI","powerbi"],["Microsoft 365","microsoft"],["Microsoft Teams","teams"],["Google Workspace","gworkspace"],["Meta Business Suite","meta"],["Mailchimp","mailchimp"],["WordPress","wordpress"],["Slack","slack"],["Zoom","zoom"],["Asana","asana"],["Trello","trello"],["QuickBooks","quickbooks"],["Xero","xero"]];
 const tile=([n,f,tag,c,l])=>`<span class="tile">${f?`<img src="logos/${f}.svg" alt="" width="30" height="30" loading="lazy">`:`<i style="background:${c}">${l}</i>`}${n}${tag?`<em>${tag}</em>`:''}</span>`;
 const belt=(id,list)=>{const a=list.map(tile).join('');$(id).innerHTML=a+`<span class="dup" aria-hidden="true">${a}</span>`};
 belt('belt1',hot);belt('belt2',daily);
