@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jhef Villagomez</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b1f4b">
 <meta name="description" content="Jhef Villagomez: sales, marketing and operations support for real estate agents, teams and brokerages. Listings, CRM, social media, landing pages and dashboards.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jhef Villagomez">
@@ -172,7 +175,12 @@ details.more ul{margin-top:6px}
 
 /* work */
 .builds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:clamp(32px,4vw,48px)}
-.builds div{background:var(--alt);border-radius:var(--r);padding:20px}
+.builds button{font:inherit;color:inherit;text-align:left;border:1px solid transparent;cursor:pointer;background:var(--alt);border-radius:var(--r);padding:20px;transition:border-color .2s,transform .2s}
+.builds button:hover,.builds button:focus-visible{border-color:var(--line);transform:translateY(-2px)}
+.builds button small{display:block;margin-top:8px;font-size:13px;font-weight:600;color:var(--acc)}
+.more{display:flex;justify-content:center;margin-top:28px}
+.more button{font:600 15px "Red Hat Text",sans-serif;min-height:46px;padding:0 26px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink,inherit);cursor:pointer}
+.more button:hover{border-color:var(--acc)}
 .builds svg{width:34px;height:34px;padding:7px;border-radius:10px;background:var(--deep);color:#fff;display:block;margin-bottom:14px}
 .builds b{display:block;font:700 18px "Red Hat Display",sans-serif}
 .builds span{color:var(--soft);font-size:15px}
@@ -481,6 +489,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
  <div class="builds" id="builds"></div>
  <div class="wbar"><div class="filters" id="filters"></div><button type="button" class="btn fill addw" id="addw" hidden>+ Add work</button></div>
  <div class="gallery" id="gallery"></div>
+ <div class="more" id="more"></div>
  <dialog id="lb" aria-label="Work preview"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><video id="lbv" controls playsinline loop hidden></video><p id="lbt"></p></dialog>
  <p class="note" id="worknote"></p>
  <dialog id="dlg" aria-labelledby="dlgt">
@@ -655,25 +664,29 @@ const jobs=[
 ];
 const li=a=>a.map(p=>`<li>${p}</li>`).join('');
 const ic={page:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h4"/>',site:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',crm:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 6h5M16 10h5M18 14h3"/>',dash:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/>'};
-const builds=[["page","Landing pages","Lead capture and campaign pages"],["site","Websites","Business and personal sites"],["crm","Internal CRM","Pipelines and contact management"],["dash","Dashboards","Reporting and performance tracking"]];
-$('builds').innerHTML=builds.map(([i,b,s])=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">${ic[i]}</svg><b>${b}</b><span>${s}</span></div>`).join('');
+const builds=[["page","Landing pages","Lead capture and campaign pages","Landing page"],["site","Websites","Business and personal sites","Website"],["crm","Internal CRM","Pipelines and contact management","Internal CRM"],["dash","Dashboards","Reporting and performance tracking","Dashboard"]];
+$('builds').innerHTML=builds.map(([i,b,s,c])=>`<button type="button" data-bf="${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">${ic[i]}</svg><b>${b}</b><span>${s}</span><small>See examples →</small></button>`).join('');
 
 /* Selected work: items saved from the page live in db "works"; baked holds permanent copies */
 const CATS=["Short film","Listing marketing","Social media","Branding","Landing page","Website","Internal CRM","Dashboard","Other"];
 $('wcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 const baked=[
- {title:"Lead & CRM Dashboard, Connected to Transactions",cat:"Dashboard",note:"A lead-to-close reporting layer for a South Florida team, shown with sample data. It sits on top of CRM exports from kvCORE, BoldTrail or Follow Up Boss instead of replacing the CRM, and links them to the team's pipeline workbook. Every converted lead carries a Deal ID, so its stage, contract and closing dates, price and GCI update live from the Transactions sheet, and every deal shows the lead it came from. Tracks the lead funnel, speed to lead against a response target, cost per lead, cost per closing and ROI by source, an agent CRM scorecard, a follow-up queue with overdue alerts and a lead journey card from first inquiry to closing. 20,486 formulas, zero errors.",src:"work/crm-dashboard.jpg"},
-{title:"Content Studio: Content Calendar Dashboard",cat:"Dashboard",note:"A dark creator-studio command center in Excel for a South Florida real estate team, shown with sample performance data. A sidebar of filters drives everything: publish rate, platform cards, a best-time-to-post heatmap, a next-7-days strip, content mix against editable targets, top posts and a step-by-step listing launch timeline. A production board moves posts from Idea to Scripted, Filming, Editing, Scheduled and Posted, and a color-coded month calendar shows what goes out when. A Start Here home tab guides new users. In Google Sheets, a custom Apps Script menu adds a quick-add post form, one-click stage changes with time-stamps, Google Calendar sync for scheduled posts and a daily 8 AM email digest of what is due. 6,198 formulas, zero errors.",src:"work/content-calendar-dashboard.jpg"},
-{title:"Team Pipeline Dashboard: South Florida",cat:"Dashboard",note:"Fully interactive Excel command center for a 5-agent real estate team in South Florida (Miami-Dade, Broward and Palm Beach), shown with sample data. Filters for agent, lead source, county, loan type, property type, side and period drive every KPI and chart. A Team Scorecard tracks each agent's GCI goal, pace, pipeline and weekly deadline load, and the team goal rolls up automatically. Florida contract-to-close tracking covers escrow deposit, inspection period, appraisal, loan approval, the TRID Closing Disclosure and closing. A Deal Lookup sheet estimates Florida doc stamps and models commission splits. 4,021 formulas, zero errors.",src:"work/excel-dashboard.jpg"},
-{title:"Why Your Home Isn't Selling",cat:"Social media",note:"Detective case-file reel with voiceover: a corkboard investigation into why a listing sits, with pinned evidence, red string and real NAR market data.",src:"work/reel-not-selling.jpg",video:"work/reel-not-selling.mp4"},
-{title:"What a Home Inspector Checks",cat:"Social media",note:"X-ray blueprint reel with voiceover: a scan line sweeps the house and lights up each system inspectors review, based on ASHI and InterNACHI standards.",src:"work/reel-inspection.jpg",video:"work/reel-inspection.mp4"},
-{title:"Same House, Different Payment",cat:"Social media",note:"Trading-terminal reel with voiceover: a live ticker and rate chart show what this year's mortgage-rate move costs on a $400,000 loan, using Freddie Mac's latest weekly average.",src:"work/reel-rates.jpg",video:"work/reel-rates.mp4"},
-{title:"It Starts at the Curb",cat:"Social media",note:"Editorial magazine reel with voiceover: page-turning spreads on where buyers look first and four small fixes, backed by a 2026 homeowner survey.",src:"work/reel-curb-appeal.jpg",video:"work/reel-curb-appeal.mp4"},
-{title:"First Keys, Ep. 1: The Lease",cat:"Short film",note:"Six years of renting, one rent increase too many, and the question she'd been avoiding. Ends on a cliffhanger call from the lender. A 5-episode vertical short film with voiceover, music and coded animation.",src:"work/first-keys-ep1.jpg",video:"work/first-keys-ep1.mp4"},
-{title:"First Keys, Ep. 2: The Number",cat:"Short film",note:"Pre-approval, the gap between what a bank lends and what you can live with, and closing costs. Ends on a home that looks almost too perfect. A 5-episode vertical short film with voiceover, music and coded animation.",src:"work/first-keys-ep2.jpg",video:"work/first-keys-ep2.mp4"},
-{title:"First Keys, Ep. 3: The Search",cat:"Short film",note:"Flood zones, roof age and insurance quotes: why South Florida buyers check first and fall in love second. Ends with a For Sale sign on her dream street. A 5-episode vertical short film with voiceover, music and coded animation.",src:"work/first-keys-ep3.jpg",video:"work/first-keys-ep3.mp4"},
-{title:"First Keys, Ep. 4: The Offer",cat:"Short film",note:"Five competing buyers, price versus certainty, and the longest 24 hours of the process. Ends on the inspector's call. A 5-episode vertical short film with voiceover, music and coded animation.",src:"work/first-keys-ep4.jpg",video:"work/first-keys-ep4.mp4"},
-{title:"First Keys, Ep. 5: The Keys",cat:"Short film",note:"The inspection surprise resolved, thirty days of deadlines, a title company table, and a first set of keys. A 5-episode vertical short film with voiceover, music and coded animation.",src:"work/first-keys-ep5.jpg",video:"work/first-keys-ep5.mp4"},
+ {title:"Seller Landing Page: Free Home Value Report",cat:"Landing page",note:"A warm editorial page for South Florida sellers. A 4-step home value form with progress bar and validation, a thank-you screen with a report preview, and a bonus 3-page Seller Prep Checklist PDF. Backed by NAR 2026 data on seller tenure and time on market. Concept: the form sends no data.",src:"work/lp-seller.jpg",link:"https://jhefvillagomez82-eng.github.io/jhef-portfolio/lp/seller.html"},
+{title:"Buyer Landing Page: First-Time Buyer Playbook",cat:"Landing page",note:"A bold page for first-time buyers with a 3D e-book mockup, an interactive payment calculator at the current Freddie Mac rate, 2027 FHA and conforming limits, and a real 10-page Playbook PDF as the lead magnet. Concept: the form sends no data.",src:"work/lp-buyer.jpg",link:"https://jhefvillagomez82-eng.github.io/jhef-portfolio/lp/buyer.html"},
+{title:"Relocation Landing Page: County Matcher + Guide",cat:"Landing page",note:"A dark coastal page for people moving to South Florida. A 4-question quiz matches visitors to Miami-Dade, Broward or Palm Beach, then unlocks a 6-page 2027 Relocation Guide PDF covering taxes, the new Amendment 3 homestead exemption, insurance and a 90-day plan. Concept: the form sends no data.",src:"work/lp-relocate.jpg",link:"https://jhefvillagomez82-eng.github.io/jhef-portfolio/lp/relocate.html"},
+{title:"This Portfolio Website",cat:"Website",note:"Designed and built from scratch and hosted on GitHub Pages. A mobile-first layout with company cards that open my responsibilities, a filterable work gallery with video and lightbox, a 6-question intake quiz that sends answers to Google Sheets through Apps Script, a Calendly booking pop-up and one-tap WhatsApp and LinkedIn.",src:"work/portfolio-site.jpg",link:"https://jhefvillagomez82-eng.github.io/jhef-portfolio/"},
+{title:"Lead & CRM Dashboard, Connected to Transactions",cat:"Internal CRM",note:"A lead-to-close CRM layer for a South Florida team, shown with sample data. It sits on top of CRM exports from kvCORE, BoldTrail or Follow Up Boss and links every converted lead to its deal, so stage, dates and GCI update live. Funnel, speed to lead, cost and ROI by source, follow-up queue and lead journeys. 20,486 formulas, zero errors.",src:"work/crm-dashboard.jpg"},
+{title:"Content Studio: Content Calendar Dashboard",cat:"Dashboard",note:"A dark creator-studio content calendar for Excel and Google Sheets, shown with sample data. Sidebar filters drive the publish rate, platform results, a best-time heatmap, a 7-day strip, a production board and a month calendar. In Google Sheets, an Apps Script menu adds a post form, one-click stages, Google Calendar sync and a daily email digest.",src:"work/content-calendar-dashboard.jpg"},
+{title:"Team Pipeline Dashboard: South Florida",cat:"Dashboard",note:"An interactive Excel command center for a 5-agent South Florida team, shown with sample data. Filters drive every KPI and chart, a Team Scorecard tracks each agent's goal and workload, and Florida contract deadlines, the TRID Closing Disclosure and doc stamps are tracked automatically. 4,021 formulas, zero errors.",src:"work/excel-dashboard.jpg"},
+{title:"Why Your Home Isn't Selling",cat:"Social media",note:"Detective case-file reel with voiceover: a corkboard investigation into why a listing sits, with pinned evidence, red string and real NAR market data.",src:"work/reel-not-selling.jpg",video:"work/reel-not-selling.mp4",prev:"work/prev/reel-not-selling.mp4"},
+{title:"What a Home Inspector Checks",cat:"Social media",note:"X-ray blueprint reel with voiceover: a scan line sweeps the house and lights up each system inspectors review, based on ASHI and InterNACHI standards.",src:"work/reel-inspection.jpg",video:"work/reel-inspection.mp4",prev:"work/prev/reel-inspection.mp4"},
+{title:"Same House, Different Payment",cat:"Social media",note:"Trading-terminal reel with voiceover: a live ticker and rate chart show what this year's mortgage-rate move costs on a $400,000 loan, using Freddie Mac's latest weekly average.",src:"work/reel-rates.jpg",video:"work/reel-rates.mp4",prev:"work/prev/reel-rates.mp4"},
+{title:"It Starts at the Curb",cat:"Social media",note:"Editorial magazine reel with voiceover: page-turning spreads on where buyers look first and four small fixes, backed by a 2026 homeowner survey.",src:"work/reel-curb-appeal.jpg",video:"work/reel-curb-appeal.mp4",prev:"work/prev/reel-curb-appeal.mp4"},
+{title:"First Keys, Ep. 1: The Lease",cat:"Short film",note:"Six years of renting, one rent increase too many, and the question she'd been avoiding. Ends on a cliffhanger call from the lender. A 5-episode vertical short film with voiceover, music and coded animation.",src:"work/first-keys-ep1.jpg",video:"work/first-keys-ep1.mp4",prev:"work/prev/first-keys-ep1.mp4"},
+{title:"First Keys, Ep. 2: The Number",cat:"Short film",note:"Pre-approval, the gap between what a bank lends and what you can live with, and closing costs. Ends on a home that looks almost too perfect. A 5-episode vertical short film with voiceover, music and coded animation.",src:"work/first-keys-ep2.jpg",video:"work/first-keys-ep2.mp4",prev:"work/prev/first-keys-ep2.mp4"},
+{title:"First Keys, Ep. 3: The Search",cat:"Short film",note:"Flood zones, roof age and insurance quotes: why South Florida buyers check first and fall in love second. Ends with a For Sale sign on her dream street. A 5-episode vertical short film with voiceover, music and coded animation.",src:"work/first-keys-ep3.jpg",video:"work/first-keys-ep3.mp4",prev:"work/prev/first-keys-ep3.mp4"},
+{title:"First Keys, Ep. 4: The Offer",cat:"Short film",note:"Five competing buyers, price versus certainty, and the longest 24 hours of the process. Ends on the inspector's call. A 5-episode vertical short film with voiceover, music and coded animation.",src:"work/first-keys-ep4.jpg",video:"work/first-keys-ep4.mp4",prev:"work/prev/first-keys-ep4.mp4"},
+{title:"First Keys, Ep. 5: The Keys",cat:"Short film",note:"The inspection surprise resolved, thirty days of deadlines, a title company table, and a first set of keys. A 5-episode vertical short film with voiceover, music and coded animation.",src:"work/first-keys-ep5.jpg",video:"work/first-keys-ep5.mp4",prev:"work/prev/first-keys-ep5.mp4"},
 {title:"Market Forecast",cat:"Social media",note:"A weekly market update styled as a weather app, with a five-day buying plan and the conditions every South Florida buyer should watch.",src:"work/post-market-forecast.jpg"},
 {title:"Buying Facts",cat:"Social media",note:"The real cost of buying a home, laid out as a nutrition label: down payment, closing costs, inspections and insurance.",src:"work/post-buying-facts.jpg"},
 {title:"Word of the Week: Escrow",cat:"Social media",note:"A save-worthy education series: real estate terms spelled out in letter tiles, explained in plain words.",src:"work/post-word-escrow.jpg"},
@@ -687,24 +700,24 @@ const baked=[
 {title:"Just Closed: Miami Shores",cat:"Social media",note:"Closing announcement: an arched photo frame, a sold stamp and the deal details at a glance.",src:"work/post-just-closed.jpg"},
  {title:"21 Days, Offer to Keys",cat:"Social media",note:"Win post with a deal timeline that shows how fast and organized the closing was.",src:"work/post-21-days.jpg"},
  {title:"We Beat 7 Offers",cat:"Social media",note:"Win-of-the-week post: the headline result, what won it, and the deal details.",src:"work/post-beat-7-offers.jpg"},
- {title:"December, Closed (Carousel)",cat:"Social media",note:"6-slide carousel recap: a cover, one slide per closing with price and the win behind it, and a month-in-numbers finish.",src:"work/december-carousel.jpg",video:"work/december-carousel.mp4"},
+ {title:"December, Closed (Carousel)",cat:"Social media",note:"6-slide carousel recap: a cover, one slide per closing with price and the win behind it, and a month-in-numbers finish.",src:"work/december-carousel.jpg",video:"work/december-carousel.mp4",prev:"work/prev/december-carousel.mp4"},
  {title:"2026 in Keys",cat:"Social media",note:"Year-in-review post: the numbers clients care about, in a bold, shareable layout.",src:"work/post-year-in-keys.jpg"},
  {title:"First Home: Boarding Pass",cat:"Social media",note:"First-time buyer closing told as a one-way boarding pass, renting to homeowners, with the deal details as flight info.",src:"work/post-first-home.jpg"},
- {title:"POV: A Tuesday at 777 Flip-Flop Way",cat:"Listing marketing",note:"Day-in-the-life reel: a rolling clock and sun path from sunrise to city lights, ending on a comment-to-get-the-tour hook.",src:"work/pov-tuesday.jpg",video:"work/pov-tuesday.mp4"},
- {title:"Same Budget, 3 Lives",cat:"Social media",note:"This-or-that reel: condo, townhome or backyard home. Viewers comment 1, 2 or 3 and get matching listings.",src:"work/three-lives.jpg",video:"work/three-lives.mp4"},
- {title:"Guess the Price",cat:"Social media",note:"Guess-the-price game reel for a Key West cottage: tour, 3-2-1 countdown and a slot-machine price reveal that drives comments.",src:"work/guess-the-price.jpg",video:"work/guess-the-price.mp4"},
- {title:"3 Mistakes South Florida Buyers Make",cat:"Social media",note:"Myth-busting reel on wind mitigation, condo reserves and flood quotes, with a free-checklist lead magnet.",src:"work/buyer-mistakes.jpg",video:"work/buyer-mistakes.mp4"},
- {title:"Casa Soleil: Just Listed",cat:"Listing marketing",note:"Listing reel for a Coral Gables waterfront home: a story-style, room-by-room tour with golden-light transitions and a book-a-viewing end card.",src:"work/casa-soleil.jpg",video:"work/casa-soleil.mp4"},
- {title:"Speed to Lead",cat:"Branding",note:"Kinetic-type reel for my own brand: fast replies and steady follow-up are how agents win the client.",src:"work/speed-to-lead.jpg",video:"work/speed-to-lead.mp4"},
- {title:"Keys Day: Just Sold",cat:"Social media",note:"Just-sold post for Boca Raton: a stamped SOLD reveal with confetti that celebrates the buyer and invites the next one.",src:"work/keys-day.jpg",video:"work/keys-day.mp4"},
- {title:"Buying in South Florida: 5 Steps",cat:"Social media",note:"Save-worthy buyer's guide: pre-approval, flood zones and HOAs, the FR/BAR offer, wind mitigation and closing.",src:"work/south-florida-buyers-guide.jpg",video:"work/south-florida-buyers-guide.mp4"},
- {title:"New Listing",cat:"Listing marketing",note:"Animated launch reel that walks viewers from curb appeal to the kitchen.",src:"work/briarwood.jpg",video:"work/briarwood.mp4"},
- {title:"Open House",cat:"Listing marketing",note:"Animated open house reel with date, time, price and a pool reveal.",src:"work/oh-1620.jpg",video:"work/oh-1620.mp4"},
- {title:"Open House: Twilight Tour",cat:"Listing marketing",note:"Evening tour flyer with date, time, key features and a short story about the home.",src:"work/friday.jpg",video:"work/friday.mp4"},
- {title:"Open House Weekend",cat:"Listing marketing",note:"House-shaped frame that turns each listing photo into a scroll-stopping post.",src:"work/oh-apr.jpg",video:"work/oh-apr.mp4"},
- {title:"Community Lifestyle",cat:"Listing marketing",note:"Amenities reel that sells the lifestyle, not just the unit.",src:"work/kingspoint.jpg",video:"work/kingspoint.mp4",wide:1}
+ {title:"POV: A Tuesday at 777 Flip-Flop Way",cat:"Listing marketing",note:"Day-in-the-life reel: a rolling clock and sun path from sunrise to city lights, ending on a comment-to-get-the-tour hook.",src:"work/pov-tuesday.jpg",video:"work/pov-tuesday.mp4",prev:"work/prev/pov-tuesday.mp4"},
+ {title:"Same Budget, 3 Lives",cat:"Social media",note:"This-or-that reel: condo, townhome or backyard home. Viewers comment 1, 2 or 3 and get matching listings.",src:"work/three-lives.jpg",video:"work/three-lives.mp4",prev:"work/prev/three-lives.mp4"},
+ {title:"Guess the Price",cat:"Social media",note:"Guess-the-price game reel for a Key West cottage: tour, 3-2-1 countdown and a slot-machine price reveal that drives comments.",src:"work/guess-the-price.jpg",video:"work/guess-the-price.mp4",prev:"work/prev/guess-the-price.mp4"},
+ {title:"3 Mistakes South Florida Buyers Make",cat:"Social media",note:"Myth-busting reel on wind mitigation, condo reserves and flood quotes, with a free-checklist lead magnet.",src:"work/buyer-mistakes.jpg",video:"work/buyer-mistakes.mp4",prev:"work/prev/buyer-mistakes.mp4"},
+ {title:"Casa Soleil: Just Listed",cat:"Listing marketing",note:"Listing reel for a Coral Gables waterfront home: a story-style, room-by-room tour with golden-light transitions and a book-a-viewing end card.",src:"work/casa-soleil.jpg",video:"work/casa-soleil.mp4",prev:"work/prev/casa-soleil.mp4"},
+ {title:"Speed to Lead",cat:"Branding",note:"Kinetic-type reel for my own brand: fast replies and steady follow-up are how agents win the client.",src:"work/speed-to-lead.jpg",video:"work/speed-to-lead.mp4",prev:"work/prev/speed-to-lead.mp4"},
+ {title:"Keys Day: Just Sold",cat:"Social media",note:"Just-sold post for Boca Raton: a stamped SOLD reveal with confetti that celebrates the buyer and invites the next one.",src:"work/keys-day.jpg",video:"work/keys-day.mp4",prev:"work/prev/keys-day.mp4"},
+ {title:"Buying in South Florida: 5 Steps",cat:"Social media",note:"Save-worthy buyer's guide: pre-approval, flood zones and HOAs, the FR/BAR offer, wind mitigation and closing.",src:"work/south-florida-buyers-guide.jpg",video:"work/south-florida-buyers-guide.mp4",prev:"work/prev/south-florida-buyers-guide.mp4"},
+ {title:"New Listing",cat:"Listing marketing",note:"Animated launch reel that walks viewers from curb appeal to the kitchen.",src:"work/briarwood.jpg",video:"work/briarwood.mp4",prev:"work/prev/briarwood.mp4"},
+ {title:"Open House",cat:"Listing marketing",note:"Animated open house reel with date, time, price and a pool reveal.",src:"work/oh-1620.jpg",video:"work/oh-1620.mp4",prev:"work/prev/oh-1620.mp4"},
+ {title:"Open House: Twilight Tour",cat:"Listing marketing",note:"Evening tour flyer with date, time, key features and a short story about the home.",src:"work/friday.jpg",video:"work/friday.mp4",prev:"work/prev/friday.mp4"},
+ {title:"Open House Weekend",cat:"Listing marketing",note:"House-shaped frame that turns each listing photo into a scroll-stopping post.",src:"work/oh-apr.jpg",video:"work/oh-apr.mp4",prev:"work/prev/oh-apr.mp4"},
+ {title:"Community Lifestyle",cat:"Listing marketing",note:"Amenities reel that sells the lifestyle, not just the unit.",src:"work/kingspoint.jpg",video:"work/kingspoint.mp4",prev:"work/prev/kingspoint.mp4",wide:1}
 ];
-let rows=[],filter='All',canEdit=false,db=null,assets=null,editing=null,armed=null;
+let shown=9,rows=[],filter='All',canEdit=false,db=null,assets=null,editing=null,armed=null;
 const ph=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>`;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const vio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still){v.play().catch(()=>{})}else v.pause()}),{threshold:.35}):null;
@@ -720,8 +733,10 @@ const render=()=>{
   return;
  }
  $('worknote').textContent='';
- $('gallery').innerHTML=all.filter(w=>filter==='All'||w.cat===filter).map(w=>`<figure class="post">
-  <div class="img${w.wide?' wide':''}">${w.src?`<button type="button" class="zoom" data-z="${esc(w.src)}"${w.video?` data-v="${esc(w.video)}"`:''} data-t="${esc(w.title)}" aria-label="${w.video?'Play video':'View larger'}: ${esc(w.title)}">${w.video?`<video muted loop playsinline preload="none" poster="${esc(w.src)}" src="${esc(w.video)}" aria-hidden="true"></video><span class="vbadge">▶ Video</span>`:`<img src="${esc(w.src)}" alt="${esc(w.title)}" loading="lazy">`}</button>`:ph}</div>
+ const list=all.filter(w=>filter==='All'||w.cat===filter),left=list.length-shown;
+ $('more').innerHTML=left>0?`<button type="button" id="morebtn">Show more work (${left})</button>`:'';
+ $('gallery').innerHTML=list.slice(0,shown).map(w=>`<figure class="post">
+  <div class="img${w.wide?' wide':''}">${w.src?`<button type="button" class="zoom" data-z="${esc(w.src)}"${w.video?` data-v="${esc(w.video)}"`:''} data-t="${esc(w.title)}" aria-label="${w.video?'Play video':'View larger'}: ${esc(w.title)}">${w.video?`<video muted loop playsinline preload="none" poster="${esc(w.src)}" src="${esc(w.prev||w.video)}" aria-hidden="true"></video><span class="vbadge">▶ Video</span>`:`<img src="${esc(w.src)}" alt="${esc(w.title)}" loading="lazy">`}</button>`:ph}</div>
   <figcaption><span class="cat">${esc(w.cat)}</span><b>${esc(w.title)}</b>${w.note?`<small>${esc(w.note)}</small>`:''}
   ${/^https:\/\//.test(w.link||'')?`<a class="vlink" href="${esc(w.link)}" target="_blank" rel="noopener">View project ↗</a>`:''}
   ${canEdit&&w.db?`<span class="own"><button type="button" data-e="${esc(w.id)}">Edit</button><button type="button" data-d="${esc(w.id)}">Delete</button></span>`:''}
@@ -729,7 +744,9 @@ const render=()=>{
  watchVids();
 };
 render();
-$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;render()}});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;shown=9;render()}});
+$('more').addEventListener('click',e=>{if(!e.target.closest('#morebtn'))return;const n=document.querySelectorAll('#gallery .post').length;shown+=9;render();const nx=document.querySelectorAll('#gallery .post')[n];if(nx){const z=nx.querySelector('button,a');if(z)z.focus({preventScroll:true})}});
+$('builds').addEventListener('click',e=>{const b=e.target.closest('[data-bf]');if(!b)return;filter=b.dataset.bf;shown=9;render();$('filters').scrollIntoView({behavior:'smooth',block:'start'})});
 
 const dlg=$('dlg');
 const openForm=w=>{
